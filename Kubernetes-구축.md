@@ -3,20 +3,45 @@
 A. 구성 절차
 1) VM 환경 구성
     M - W - W
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f14220e6-7447-42db-bb22-edf13bba5af7)
-
+  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f14220e6-7447-42db-bb22-edf13bba5af7)
+  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f87d1eb9-a3db-4ea3-afe4-52e9b933bec0)
+ 
 2) 컨테이너 런타임 설치
   - containerD
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/afecdf54-5574-45b1-babc-5aec211e28df)
+    ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/afecdf54-5574-45b1-babc-5aec211e28df)
   - 참고 : https://kubernetes.io/ko/docs/setup/production-environment/container-runtimes/
    <br>
-   a. IPv4를 포워딩하여 iptables가 브리지된 트래픽을 보게 하기
+   a. IPv4를 포워딩하여 iptables가 브리지된 트래픽을 보게 하기 :   모든 노드에 적용
+   
+```
+cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
 
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/29795337-60f6-4861-9e87-7b8a02aea19c)
+sudo modprobe overlay
+sudo modprobe br_netfilter
 
+# 필요한 sysctl 파라미터를 설정하면, 재부팅 후에도 값이 유지된다.
+cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
 
 # 재부팅하지 않고 sysctl 파라미터 적용하기
 sudo sysctl --system
+```
+
+  b. 모듈 적용 확인 
+```
+ lsmod | grep br_netfilter
+ lsmod | grep overlay
+```
+
+
+
+
      
 
 

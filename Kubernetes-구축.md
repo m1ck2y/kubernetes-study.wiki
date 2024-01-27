@@ -118,4 +118,9 @@ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/we
    ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b865e89f-f59f-4313-bfcb-ab75c3af848b)
 
 
+# 2. Minikube
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c06c8529-bb8d-4047-bad9-fb56c4b9e0c9)
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/369f48c9-19ea-4ba9-8264-a56d0cc98f7f)
+
+
    

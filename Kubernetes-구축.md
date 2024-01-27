@@ -81,17 +81,26 @@ c. containd
   * kubeadm init
     
    ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/20773fa2-bccd-473e-8af7-7c50599a2528)
+   
+   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/4c3ba04b-572b-4e0e-838b-bf86c936565b)
+  
+  * 관리자 접속 환경 설정
+    
+   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/822d83cf-15e5-4c0c-8a51-c78173da519a)
 
-
+  
 
 ### 1-1-5) 네트워킹 설정
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/230e76c5-a25c-421c-9a25-26c84b80fb51)
+ ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/ef4a16b1-4b8f-4879-b5df-1c43cddc3197)
 
 
 ### 1-1-8) 워커 노드 조인
 
    ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f1bffaed-50c9-44fd-ac30-469829e06181)
 
+   
+   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b865e89f-f59f-4313-bfcb-ab75c3af848b)
 
 
    

@@ -72,6 +72,18 @@ c. containd
 ### 1-1-4) Master 서버 초기화
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/02217127-9596-4bd5-8d91-ecf10a18d2fc)
 
+참고 : https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
+* 사전 체크
+
+    ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/11cd65b9-4e88-4c3d-8c66-1e9f025f7512)
+
+* Initializing your contron-plane node
+  * kubeadm init
+    
+   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/20773fa2-bccd-473e-8af7-7c50599a2528)
+
+
+
 ### 1-1-5) 네트워킹 설정
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/230e76c5-a25c-421c-9a25-26c84b80fb51)
 

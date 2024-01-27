@@ -93,6 +93,21 @@ c. containd
 ### 1-1-5) 네트워킹 설정
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/230e76c5-a25c-421c-9a25-26c84b80fb51)
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/ef4a16b1-4b8f-4879-b5df-1c43cddc3197)
+* https://kubernetes.io/ko/docs/concepts/cluster-administration/addons/
+ 
+   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b0f15632-8c5f-48e8-a246-0a52fd3542ef)
+    * https://www.weave.works/docs/net/latest/kubernetes/kube-addon/
+```
+kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/weave-daemonset-k8s.yaml
+```     
+
+
+   * 설정시 파드 대역 설정 정보 확인 <br> 
+    
+       ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/a8715fe1-7e5e-4e30-bc10-38b19e337157)
+
+       ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/239d1a32-5a3a-40ef-974c-ccc8db01a457)
+
 
 
 ### 1-1-8) 워커 노드 조인

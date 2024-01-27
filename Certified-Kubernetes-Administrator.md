@@ -1,5 +1,5 @@
 # 시작하기 전에
-## Topic
+### Topic
 Auto scaling a cluster
 
 Horizontal POD autoscalers
@@ -11,7 +11,7 @@ Kubernetes Federation
 Admission Controllers
 
 
-## 참고
+### 참고
 https://github.com/mmumshad/kubernetes-the-hard-way
 
 https://github.com/kodekloudhub/certified-kubernetes-administrator-course

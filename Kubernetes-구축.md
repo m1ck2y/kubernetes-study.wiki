@@ -63,6 +63,12 @@ c. containd
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b3502aeb-a338-4586-aaba-593886fb2013)
  - 참고 
     https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+
+ * kubeadm,  kubelet 및 kubectl 설치
+   * 버전에 대해 체크 필수!!!
+
+    ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/d7653ddd-c2de-4f52-8c88-a279c50bfe6a)
+
 ### 1-1-4) Master 서버 초기화
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/02217127-9596-4bd5-8d91-ecf10a18d2fc)
 

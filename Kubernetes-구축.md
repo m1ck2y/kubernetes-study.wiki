@@ -1,12 +1,13 @@
 # 1. kubeadm 으로 설치하기
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/6b197de3-0be8-4bb3-8b70-1d3738d79010)
-A. 구성 절차
-1) VM 환경 구성
+## 1-1 구성 절차
+
+### 1-1-1) VM 환경 구성
     M - W - W
   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f14220e6-7447-42db-bb22-edf13bba5af7)
   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f87d1eb9-a3db-4ea3-afe4-52e9b933bec0)
  
-2) 컨테이너 런타임 설치
+### 1-1-2) 컨테이너 런타임 설치
   - containerD
     ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/afecdf54-5574-45b1-babc-5aec211e28df)
   - 참고 : https://kubernetes.io/ko/docs/setup/production-environment/container-runtimes/
@@ -33,7 +34,7 @@ EOF
 sudo sysctl --system
 ```
 
-  b. 모듈 적용 확인 
+b. 모듈 적용 확인 
 ```
  lsmod | grep br_netfilter
  lsmod | grep overlay
@@ -47,22 +48,29 @@ c. containd
  * Option 2: From apt-get or dnf
    * Ubuntu
      * https://docs.docker.com/engine/install/ubuntu/
-     
+      * Install using the apt repository
+        1) Set up Docker's apt repository.
+        2) Install the Docker packages
+        3) Verify that the Docker Engine installation is successful by running the hello-world image
+  * cgroup driver 섹션 확인
+    * 두 가지의 cgroup 드라이버가 이용 가능
+       * cgroupfs
+       * systemd
+    * cgroupfs 드라이버는 kubelet의 기본 cgroup 드라이버
+      * systemd를 cgroup 드라이버로 사용하기 위해서는, KubeletConfiguration를 수정하여 cgroupDriver 옵션을 systemd로 지정
 
-
-
-3) kubeadm 관리자 툴 설치
+### 1-1-3) kubeadm 관리자 툴 설치
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b3502aeb-a338-4586-aaba-593886fb2013)
  - 참고 
     https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
-4) Master 서버 초기화
+### 1-1-4) Master 서버 초기화
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/02217127-9596-4bd5-8d91-ecf10a18d2fc)
 
-5) 네트워킹 설정
+### 1-1-5) 네트워킹 설정
  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/230e76c5-a25c-421c-9a25-26c84b80fb51)
 
 
-6) 워커 노드 조인
+### 1-1-8) 워커 노드 조인
 
    ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f1bffaed-50c9-44fd-ac30-469829e06181)
 

@@ -43,6 +43,27 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
   ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/e54d71e6-198c-40c3-a56f-01e05c73d6c6)
 
 
+* Pod
+  * kubectl run nginx --image nginx
+  * kubectl get pods
+ 
+* YAML
+  * apiVersion: v1
+  * kind: Pod
+  * metadata
+      name: myapp-pod
+      labels:
+        app: myapp
+        type: front-end    # 향후 포드 필터링 가능
+  * spec 
+      containers:
+        - name: nginx-container
+          image: nginx
+
+  kubectl create -f pod-definition.yaml      
+
+
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/751a68e3-a18d-4bfa-96b6-77d8068541dc)
 
 
 

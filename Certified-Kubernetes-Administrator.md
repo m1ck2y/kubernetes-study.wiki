@@ -33,6 +33,25 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
   * 각 워커 노드에 필요한 규칙을 시행: kube-proxy
 
 
+* Kube Proxy
+  * POD Network
+  * 서비스 : 쿠버네티스 메모리
+  * kube-proxy :  각 노드의 실행되는 프로세스
+    * 새서비스를 찾음, 전달
+    * iptable 규칙 룰 생성
+   
+  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/e54d71e6-198c-40c3-a56f-01e05c73d6c6)
+
+
+
+
+
+
+ 
+
+
+
+
 
 
 

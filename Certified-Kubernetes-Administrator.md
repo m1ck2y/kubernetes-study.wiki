@@ -50,15 +50,15 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 * YAML
   * apiVersion: v1
   * kind: Pod
-  * metadata
+  * metadata:
       name: myapp-pod
       labels:
         app: myapp
         type: front-end    # 향후 포드 필터링 가능
-  * spec 
-      containers:
-        - name: nginx-container
-          image: nginx
+  * spec: <br>
+      containers:<br>
+        - name: nginx-container<br>
+            image: nginx<br>
 
   kubectl create -f pod-definition.yaml      
 
@@ -67,9 +67,9 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 
 
 ### 모의테스트
-1.controlplane ~ ➜ kubectl run nginx --image nginx
+1.controlplane ~ ➜ kubectl run nginx --image nginx<br>
  
-2. controlplane ~ ➜  kubectl describe pod newpods-bnncs 
+2. controlplane ~ ➜  kubectl describe pod newpods-bnncs <br>
 Name:             newpods-bnncs
 Namespace:        default
 Priority:         0

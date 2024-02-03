@@ -283,4 +283,54 @@ containers: 하위 입력 방식은 배열  <br>
 
      kubectl create deployment --image=nginx nginx --replicas=4 --dry-run=client -o yaml > nginx-deployment.yaml : In k8s version 1.19+, we can specify the --replicas option to create a deployment with 4 replicas.
 
+---
+모의 테스트
 
+[Deployment 작성] kubectl create deployment httdp --image=httpd:2.4-alpine --replicas=3 --dry-run=client -o yaml
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: httdp
+      name: httdp
+    spec:
+      replicas: 3
+      selector:
+        matchLabels:
+          app: httdp
+      strategy: {}
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app: httdp
+        spec:
+          containers:
+          - image: httpd:2.4-alpine
+            name: httpd
+            resources: {}
+    status: {}
+
+
+[VI 작성]
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: httpd-frontend
+    spec:
+      replicas: 3
+      selector:
+        matchLabels:
+          name: httpd-frontend
+      template:
+         metadata:
+           labels:
+             name: httpd-frontend
+         spec:
+            containers:
+              - name: httpd-frontend
+                image: httpd:2.4-alpine
+---

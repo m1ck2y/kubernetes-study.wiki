@@ -314,7 +314,7 @@ containers: 하위 입력 방식은 배열  <br>
     status: {}
 
 
-[VI 작성]
+[VI 작성]  오타 주의!!!    replicas , template, containers, 
 
     apiVersion: apps/v1
     kind: Deployment

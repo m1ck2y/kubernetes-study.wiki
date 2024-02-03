@@ -246,6 +246,20 @@ containers: 하위 입력 방식은 배열  <br>
 
 
 
+* Scale 방법
+  * replicaset.yaml 파일 내용 변경  "replicas: 숫자"
+  * kubectl **scale --replicas=6 -f replicaset.yaml**
+  * kubectl **scale --replicas=6 replicaset myapp-replicaset**
+
+* 명령어
+
+    > kubectl create -f replicaset-definition.yaml  <br>
+    > kubectl get replicaset  <br>
+    > kubectl delete replicaset myapp-replicaset  <br>
+    > kubectl replace -f replicaset-definition.yaml   현재 변경분에 대해서만 업데이트 <br>
+    > kubectl scale -replicas=6 replicaset-definition.yaml <br>
+
+
 
 
 

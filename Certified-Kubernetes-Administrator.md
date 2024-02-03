@@ -260,6 +260,10 @@ containers: 하위 입력 방식은 배열  <br>
 
 * Deployments
   
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1193ceeb-0ea7-478e-b968-b1c5f0249a6b)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1193ceeb-0ea7-478e-b968-b1c5f0249a6b" width="60%" height="60%"><br>
+<!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/4350a65d-da86-4ba6-ad85-4f28661e4b3c)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4350a65d-da86-4ba6-ad85-4f28661e4b3c" width="20%" height="20%"><br>
 
 
 

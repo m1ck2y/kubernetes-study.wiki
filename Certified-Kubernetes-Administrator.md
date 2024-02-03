@@ -59,7 +59,7 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/751a68e3-a18d-4bfa-96b6-77d8068541dc)
 
-
+---
 ### 모의테스트
 1. controlplane ~ ➜ kubectl run nginx --image nginx    
 2. 파드 상세 이미지 확인  
@@ -184,7 +184,7 @@ containers: 하위 입력 방식은 배열  <br>
 8. 주어진 이름으로 기입하기!!!  <br>
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/798df00b-d31b-432e-adbf-974d06a83738)
 
-
+---
 
  
 * ReplicaSets
@@ -240,28 +240,26 @@ containers: 하위 입력 방식은 배열  <br>
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e518cde4-736e-4713-a3d6-d4bd5331b161" width="25%" height="25%"><br>
 
 [Labels and Selectors]
-* 복제 상태 모니터링 
+    * 복제 상태 모니터링 
 <!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/5f0d92d3-21d4-40d2-be8d-ff1f581aec3f)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5f0d92d3-21d4-40d2-be8d-ff1f581aec3f" width="60%" height="60%"><br>
 
+    * Scale 방법
+         > replicaset.yaml 파일 내용 변경  "replicas: 숫자"
+         > kubectl **scale --replicas=6 -f replicaset.yaml**
+         > kubectl **scale --replicas=6 replicaset myapp-replicaset**
+
+     * 명령어
+         > kubectl create -f replicaset-definition.yaml
+         > kubectl get replicaset 
+         > kubectl delete replicaset myapp-replicaset 
+         > kubectl replace -f replicaset-definition.yaml   현재 변경분에 대해서만 업데이트 
+         > kubectl scale --replicas=6 replicaset-definition.yaml 
+         > kubectl explain replicaset
 
 
-* Scale 방법
-  * replicaset.yaml 파일 내용 변경  "replicas: 숫자"
-  * kubectl **scale --replicas=6 -f replicaset.yaml**
-  * kubectl **scale --replicas=6 replicaset myapp-replicaset**
-
-* 명령어
-
-    > kubectl create -f replicaset-definition.yaml  <br>
-    > kubectl get replicaset  <br>
-    > kubectl delete replicaset myapp-replicaset  <br>
-    > kubectl replace -f replicaset-definition.yaml   현재 변경분에 대해서만 업데이트 <br>
-    > kubectl scale --replicas=6 replicaset-definition.yaml <br>
-    > kubectl explain replicaset
-
-
-
+* Deployments
+  
 
 
 

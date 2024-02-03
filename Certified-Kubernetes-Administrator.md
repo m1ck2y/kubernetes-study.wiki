@@ -57,22 +57,25 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 
 
 ### 모의테스트
-1. controlplane ~ ➜ kubectl run nginx --image nginx <br>
-2. controlplane ~ ➜  kubectl describe pod newpods-bnncs <br>
-   Name:             newpods-bnncs<br>
-   Namespace:        default<br>
-   Priority:         0 <br>
-   Service Account:  default  <br>
-   Node:             controlplane/192.2.87.9 <br>
-   Start Time:       Sat, 03 Feb 2024 00:35:11 +0000<br>
-   Labels:           tier=busybox <br>
-   Annotations:      <none>  <br>
-   Status:           Running  <br>
-   IP:               10.42.0.12 <br>
-   IPs: <br>
-      IP:           10.42.0.12 <br>
-   Controlled By:  ReplicaSet/newpods
-   Containers: <br>
+1. controlplane ~ ➜ kubectl run nginx --image nginx    
+2. 파드 상세 이미지 확인  
+
+controlplane ~ ➜  kubectl describe pod newpods-bnncs
+    
+    Name:             newpods-bnncs<br>
+    Namespace:        default<br>
+    Priority:         0 <br>
+    Service Account:  default  <br>
+    Node:             controlplane/192.2.87.9 <br>
+    Start Time:       Sat, 03 Feb 2024 00:35:11 +0000<br>
+    Labels:           tier=busybox <br>
+    Annotations:      <none>  <br>
+    Status:           Running  <br>
+    IP:               10.42.0.12 <br>
+    IPs: <br>
+     IP:           10.42.0.12 <br>
+    Controlled By:  ReplicaSet/newpods
+    Containers: <br>
       busybox: <br>
         Container ID:  containerd://5481e267b839ae95c5493a200a9c368adb41f39d2ffc05a76d973100e01bd769 <br>
         Image:         busybox <br>

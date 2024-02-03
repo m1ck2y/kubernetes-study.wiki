@@ -111,7 +111,7 @@ NAME                      DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGE
 replicaset.apps/newpods   3         3         3       5m42s   busybox      busybox   tier=busybox
 
 
-controlplane ~ ➜  kubectl get pods
+3. controlplane ~ ➜  kubectl get pods
 NAME            READY   STATUS             RESTARTS   AGE
 nginx           1/1     Running            0          7m16s
 newpods-bnncs   1/1     Running            0          6m41s
@@ -119,7 +119,7 @@ newpods-5x2mx   1/1     Running            0          6m41s
 newpods-95qrh   1/1     Running            0          6m41s
 webapp          **1/2 **    ImagePullBackOff   0          28s
 
-controlplane ~ ✖ kubectl describe pod webapp
+4. controlplane ~ ✖ kubectl describe pod webapp
 Name:             webapp
 Namespace:        default
 Priority:         0
@@ -161,7 +161,15 @@ Containers:
     Mounts:
       /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro)
 
+4. 에러 상태
 
+1) webapp          **1/2 **    ImagePullBackOff   0          28s
+
+
+2) Warning  Failed     64s (x3 over 103s)  kubelet            Failed to pull image "agentx": rpc error: code = Unknown desc = failed to pull and unpack image "docker.io/library/agentx:latest": failed to resolve reference "docker.io/library/agentx:latest": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+
+5. controlplane ~ ➜  kubectl delete pod webapp
+pod "webapp" deleted
 
 
 

@@ -265,6 +265,22 @@ containers: 하위 입력 방식은 배열  <br>
 <!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/4350a65d-da86-4ba6-ad85-4f28661e4b3c)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4350a65d-da86-4ba6-ad85-4f28661e4b3c" width="20%" height="20%"><br>
 
+[command]    
 
+     kubectl get all
+
+     kubectl run nginx --image=nginx   : Create an NGINX Pod
+
+     kubectl run nginx --image=nginx --dry-run=client -o yaml : Generate POD Manifest YAML file (-o yaml). Don't create it(--dry-run)
+
+     kubectl create deployment --image=nginx nginx : Create a deployment
+
+     kubectl create deployment --image=nginx nginx --dry-run=client -o yaml : Generate Deployment YAML file (-o yaml). Don't create it(--dry-run)
+
+     kubectl create deployment --image=nginx nginx --dry-run=client -o yaml > nginx-deployment.yaml : Generate Deployment YAML file (-o yaml). Don’t create it(–dry-run) and save it to a file.
+
+     kubectl create -f nginx-deployment.yaml : Make necessary changes to the file (for example, adding more replicas) and then create the deployment.
+
+     kubectl create deployment --image=nginx nginx --replicas=4 --dry-run=client -o yaml > nginx-deployment.yaml : In k8s version 1.19+, we can specify the --replicas option to create a deployment with 4 replicas.
 
 

@@ -67,9 +67,9 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 
 
 ### 모의테스트
-controlplane ~ ➜ kubectl run nginx --image nginx
+1.controlplane ~ ➜ kubectl run nginx --image nginx
  
-controlplane ~ ➜  kubectl describe pod newpods-bnncs 
+2. controlplane ~ ➜  kubectl describe pod newpods-bnncs 
 Name:             newpods-bnncs
 Namespace:        default
 Priority:         0
@@ -89,15 +89,15 @@ Containers:
     Image:         busybox
     Image ID:      docker.io/library/busybox@sha256:6d9ac9237a84afe1516540f40a0fafdc86859b2141954b4d643af7066d598b74
 
-노드 확인 방법
-1.controlplane ~ ➜  kubectl describe pod newpods
+3.노드 확인 방법
+1) controlplane ~ ➜  kubectl describe pod newpods
 Name:             newpods-5x2mx
 Namespace:        default
 Priority:         0
 Service Account:  default
 Node:             controlplane/192.2.87.9
 
-2. controlplane ~ ➜  kubectl get all -o wide
+2) controlplane ~ ➜  kubectl get all -o wide
 NAME                READY   STATUS    RESTARTS   AGE     IP           NODE           NOMINATED NODE   READINESS GATES
 pod/nginx           1/1     Running   0          6m17s   10.42.0.9    controlplane   <none>           <none>
 pod/newpods-bnncs   1/1     Running   0          5m42s   10.42.0.12   controlplane   <none>           <none>
@@ -111,7 +111,7 @@ NAME                      DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGE
 replicaset.apps/newpods   3         3         3       5m42s   busybox      busybox   tier=busybox
 
 
-3. controlplane ~ ➜  kubectl get pods
+4. controlplane ~ ➜  kubectl get pods
 NAME            READY   STATUS             RESTARTS   AGE
 nginx           1/1     Running            0          7m16s
 newpods-bnncs   1/1     Running            0          6m41s
@@ -119,7 +119,7 @@ newpods-5x2mx   1/1     Running            0          6m41s
 newpods-95qrh   1/1     Running            0          6m41s
 webapp          **1/2 **    ImagePullBackOff   0          28s
 
-4. controlplane ~ ✖ kubectl describe pod webapp
+5. controlplane ~ ✖ kubectl describe pod webapp
 Name:             webapp
 Namespace:        default
 Priority:         0
@@ -161,19 +161,19 @@ Containers:
     Mounts:
       /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro)
 
-4. 에러 상태
+6. 에러 상태
 
 1) webapp          **1/2 **    ImagePullBackOff   0          28s
 
 
 2) Warning  Failed     64s (x3 over 103s)  kubelet            Failed to pull image "agentx": rpc error: code = Unknown desc = failed to pull and unpack image "docker.io/library/agentx:latest": failed to resolve reference "docker.io/library/agentx:latest": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
 
-5. controlplane ~ ➜  kubectl delete pod webapp <br>
+7. controlplane ~ ➜  kubectl delete pod webapp <br>
 pod "webapp" deleted <br>
 containers: 하위 입력 방식은 배열  <br>
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/70b9226b-3e69-4c90-bfc9-d848969ba08c)
 
-6. 주어진 이름으로 기입하기!!!  <br>
+8. 주어진 이름으로 기입하기!!!  <br>
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/798df00b-d31b-432e-adbf-974d06a83738)
 
 

@@ -66,45 +66,48 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 
 controlplane ~ ➜  kubectl describe pod newpods-bnncs
     
-    Name:             newpods-bnncs<br>
-    Namespace:        default<br>
-    Priority:         0 <br>
-    Service Account:  default  <br>
-    Node:             controlplane/192.2.87.9 <br>
-    Start Time:       Sat, 03 Feb 2024 00:35:11 +0000<br>
-    Labels:           tier=busybox <br>
-    Annotations:      <none>  <br>
-    Status:           Running  <br>
-    IP:               10.42.0.12 <br>
-    IPs: <br>
-     IP:           10.42.0.12 <br>
+    Name:             newpods-bnncs
+    Namespace:        default
+    Priority:         0 
+    Service Account:  default  
+    Node:             controlplane/192.2.87.9 
+    Start Time:       Sat, 03 Feb 2024 00:35:11 +0000
+    Labels:           tier=busybox 
+    Annotations:      <none>  
+    Status:           Running  
+    IP:               10.42.0.12 
+    IPs: 
+     IP:           10.42.0.12 
     Controlled By:  ReplicaSet/newpods
-    Containers: <br>
-      busybox: <br>
-        Container ID:  containerd://5481e267b839ae95c5493a200a9c368adb41f39d2ffc05a76d973100e01bd769 <br>
-        Image:         busybox <br>
-        Image ID:      docker.io/library/busybox@sha256:6d9ac9237a84afe1516540f40a0fafdc86859b2141954b4d643af7066d598b74 <br>
+    Containers: 
+      busybox: 
+        Container ID:  containerd://5481e267b839ae95c5493a200a9c368adb41f39d2ffc05a76d973100e01bd769 
+        Image:         busybox 
+        Image ID:      docker.io/library/busybox@sha256:6d9ac9237a84afe1516540f40a0fafdc86859b2141954b4d643af7066d598b74 
 
 3.노드 확인 방법 <br>
- * controlplane ~ ➜  kubectl describe pod newpods  <br>
-   Name:             newpods-5x2mx <br>
-   Namespace:        default <br>
-   Priority:         0 <br>
-   Service Account:  default <br>
-   Node:             controlplane/192.2.87.9 <br>
 
- * controlplane ~ ➜  kubectl get all -o wide <br>
-    NAME                READY   STATUS    RESTARTS   AGE     IP           NODE           NOMINATED NODE   READINESS GATES <br>
-    pod/nginx           1/1     Running   0          6m17s   10.42.0.9    controlplane   <none>           <none> <br>
-    pod/newpods-bnncs   1/1     Running   0          5m42s   10.42.0.12   controlplane   <none>           <none> <br>
-    pod/newpods-5x2mx   1/1     Running   0          5m42s   10.42.0.11   controlplane   <none>           <none> <br>
-    pod/newpods-95qrh   1/1     Running   0          5m42s   10.42.0.10   controlplane   <none>           <none> <br>
+controlplane ~ ➜  kubectl describe pod newpods
 
-    NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE   SELECTOR <br>
-    service/kubernetes   ClusterIP   10.43.0.1    <none>        443/TCP   29m   <none> <br>
+    Name:             newpods-5x2mx
+    Namespace:        default
+    Priority:         0
+    Service Account:  default
+    Node:             controlplane/192.2.87.9
 
-    NAME                      DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES    SELECTOR <br>
-    replicaset.apps/newpods   3         3         3       5m42s   busybox      busybox   tier=busybox <br>
+controlplane ~ ➜  kubectl get all -o wide
+
+    NAME                READY   STATUS    RESTARTS   AGE     IP           NODE           NOMINATED NODE   READINESS GATES
+    pod/nginx           1/1     Running   0          6m17s   10.42.0.9    controlplane   <none>           <none>
+    pod/newpods-bnncs   1/1     Running   0          5m42s   10.42.0.12   controlplane   <none>           <none>
+    pod/newpods-5x2mx   1/1     Running   0          5m42s   10.42.0.11   controlplane   <none>           <none>
+    pod/newpods-95qrh   1/1     Running   0          5m42s   10.42.0.10   controlplane   <none>           <none>
+
+    NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE   SELECTOR 
+    service/kubernetes   ClusterIP   10.43.0.1    <none>        443/TCP   29m   <none> 
+
+    NAME                      DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES    SELECTOR 
+    replicaset.apps/newpods   3         3         3       5m42s   busybox      busybox   tier=busybox 
 
 <br>
 
@@ -120,48 +123,50 @@ controlplane ~ ➜  kubectl describe pod newpods-bnncs
     webapp          **1/2 **    ImagePullBackOff   0          28s
 
 
-5. controlplane ~ ✖ kubectl describe pod webapp <br>
-   Name:             webapp <br>
-   Namespace:        default <br>
-   Priority:         0 <br>
-   Service Account:  default <br>
-   Node:             controlplane/192.2.87.9 <br>
-   Start Time:       Sat, 03 Feb 2024 00:41:24 +0000 <br>
-   Labels:           <none> <br>
-   Annotations:      <none> <br>
-   Status:           Pending <br>
-   IP:               10.42.0.13 <br>
-   IPs: <br>
-     IP:  10.42.0.13 <br>
-   Containers: <br>
-   nginx: <br>
-    Container ID:   containerd://bef1078321a05794f5c74a426a343a95811ca5b615b4428cc7b3dbfda4171269 <br>
-      **Image:          nginx** <br>
-       Image ID:       docker.io/library/nginx@sha256:6eb953446a36ad7aaa1624ff7b0fba5c8f8742e13fbef572cda3cac202fcf4aa <br>
-       Port:           <none> <br>
-       Host Port:      <none> <br>
-       State:          Running <br>
-         Started:      Sat, 03 Feb 2024 00:41:25 +0000 <br>
-      Ready:          True <br>
-      Restart Count:  0 <br>
-      Environment:    <none> <br>
+5. 
+controlplane ~ ✖ kubectl describe pod webapp
+
+    Name:             webapp 
+    Namespace:        default 
+    Priority:         0 
+    Service Account:  default 
+    Node:             controlplane/192.2.87.9 
+    Start Time:       Sat, 03 Feb 2024 00:41:24 +0000 
+    Labels:           <none> 
+    Annotations:      <none> 
+    Status:           Pending 
+    IP:               10.42.0.13 
+    IPs: 
+     IP:  10.42.0.13 
+    Containers: 
+    nginx: 
+     Container ID:   containerd://bef1078321a05794f5c74a426a343a95811ca5b615b4428cc7b3dbfda4171269 
+      **Image:          nginx** 
+       Image ID:       docker.io/library/nginx@sha256:6eb953446a36ad7aaa1624ff7b0fba5c8f8742e13fbef572cda3cac202fcf4aa 
+       Port:           <none> 
+       Host Port:      <none> 
+       State:          Running 
+         Started:      Sat, 03 Feb 2024 00:41:25 +0000 
+      Ready:          True 
+      Restart Count:  0 
+      Environment:    <none> 
       Mounts: <br>
-       /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro) <br>
- <br>
+       /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro) 
+
      agentx: <br>
         Container ID:    <br>
-        **Image:          agentx** <br>
+        **Image:          agentx** 
         Image ID:       <br> 
-        Port:           <none> <br>
-        Host Port:      <none> <br>
-        State:          Waiting <br>
-          Reason:       ErrImagePull <br>
-        Ready:          False <br>
-        Restart Count:  0 <br>
-        Environment:    <none> <br>
-        Mounts: <br>
-          /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro) <br>
-     <br>
+        Port:           <none> 
+        Host Port:      <none> 
+        State:          Waiting 
+          Reason:       ErrImagePull 
+        Ready:          False 
+        Restart Count:  0 
+        Environment:    <none> 
+        Mounts: 
+          /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro) 
+   
 6. 에러 상태
 
 * webapp          **1/2 **    ImagePullBackOff   0          28s
@@ -169,11 +174,13 @@ controlplane ~ ➜  kubectl describe pod newpods-bnncs
 
 *  Warning  Failed     64s (x3 over 103s)  kubelet            Failed to pull image "agentx": rpc error: code = Unknown desc = failed to pull and unpack image "docker.io/library/agentx:latest": failed to resolve reference "docker.io/library/agentx:latest": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
  <br>
+
 7. controlplane ~ ➜  kubectl delete pod webapp <br>
 pod "webapp" deleted <br>
 containers: 하위 입력 방식은 배열  <br>
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/70b9226b-3e69-4c90-bfc9-d848969ba08c)
  <br>
+
 8. 주어진 이름으로 기입하기!!!  <br>
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/798df00b-d31b-432e-adbf-974d06a83738)
 

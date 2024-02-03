@@ -110,13 +110,14 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
     replicaset.apps/newpods   3         3         3       5m42s   busybox      busybox   tier=busybox <br>
 
 <br>
-4. controlplane ~ ➜  kubectl get pods <br>
-   NAME            READY   STATUS             RESTARTS   AGE <br>
-   nginx           1/1     Running            0          7m16s <br>
-   newpods-bnncs   1/1     Running            0          6m41s <br>
-   newpods-5x2mx   1/1     Running            0          6m41s <br>
-   newpods-95qrh   1/1     Running            0          6m41s <br>
-   webapp          **1/2 **    ImagePullBackOff   0          28s <br>
+4. controlplane ~ ➜  kubectl get pods  <br>
+NAME            READY   STATUS             RESTARTS   AGE <br>
+nginx           1/1     Running            0          7m16s <br>
+newpods-bnncs   1/1     Running            0          6m41s <br>
+newpods-5x2mx   1/1     Running            0          6m41s <br>
+newpods-95qrh   1/1     Running            0          6m41s <br>
+webapp          **1/2 **    ImagePullBackOff   0          28s <br>
+
  <br>
 5. controlplane ~ ✖ kubectl describe pod webapp <br>
    Name:             webapp <br>

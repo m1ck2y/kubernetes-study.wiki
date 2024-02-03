@@ -168,10 +168,17 @@ Containers:
 
 2) Warning  Failed     64s (x3 over 103s)  kubelet            Failed to pull image "agentx": rpc error: code = Unknown desc = failed to pull and unpack image "docker.io/library/agentx:latest": failed to resolve reference "docker.io/library/agentx:latest": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
 
-5. controlplane ~ ➜  kubectl delete pod webapp
-pod "webapp" deleted
+5. controlplane ~ ➜  kubectl delete pod webapp <br>
+pod "webapp" deleted <br>
+containers: 하위 입력 방식은 배열  <br>
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/70b9226b-3e69-4c90-bfc9-d848969ba08c)
+
+6. 주어진 이름으로 기입하기!!!  <br>
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/798df00b-d31b-432e-adbf-974d06a83738)
 
 
+
+ 
 
 
 

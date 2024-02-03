@@ -207,14 +207,37 @@ containers: 하위 입력 방식은 배열  <br>
        replicas: 3
          
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/8eeba3e9-7eec-4afc-b839-5a6c83ded3d6) -->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8eeba3e9-7eec-4afc-b839-5a6c83ded3d6" width="20%" height="20%">
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8eeba3e9-7eec-4afc-b839-5a6c83ded3d6" width="25%" height="25%">
 <!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b6591c6a-95b3-4ca7-a74b-b1caaabc6e14)-->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b6591c6a-95b3-4ca7-a74b-b1caaabc6e14" width="20%" height="20%">
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b6591c6a-95b3-4ca7-a74b-b1caaabc6e14" width="25%" height="25%"><br>
 
+[Replica Set]
 
-       
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    metadata:
+       name: myapp-replicaset
+       labels:
+           app: myapp
+           type: front-end
+    spec:
+      templete:
+         metadata:
+           name: myapp-pod
+           labels:
+              app: myapp
+              type: front-end
+         spec:
+            containers:
+              - name: nginx-container
+                image: nginx
+      replicas: 3
+      selector: 
+         matchLabels:
+            type: front-end
 
-
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/e518cde4-736e-4713-a3d6-d4bd5331b161) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e518cde4-736e-4713-a3d6-d4bd5331b161" width="25%" height="25%"><br>
 
 
 

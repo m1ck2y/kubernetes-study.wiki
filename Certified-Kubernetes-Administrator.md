@@ -258,7 +258,7 @@ containers: 하위 입력 방식은 배열  <br>
     > kubectl delete replicaset myapp-replicaset  <br>
     > kubectl replace -f replicaset-definition.yaml   현재 변경분에 대해서만 업데이트 <br>
     > kubectl scale --replicas=6 replicaset-definition.yaml <br>
-
+    > kubectl explain replicaset
 
 
 

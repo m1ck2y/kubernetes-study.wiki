@@ -239,6 +239,14 @@ containers: 하위 입력 방식은 배열  <br>
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/e518cde4-736e-4713-a3d6-d4bd5331b161) -->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e518cde4-736e-4713-a3d6-d4bd5331b161" width="25%" height="25%"><br>
 
+[Labels and Selectors]
+* 복제 상태 모니터링 
+<!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/5f0d92d3-21d4-40d2-be8d-ff1f581aec3f)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5f0d92d3-21d4-40d2-be8d-ff1f581aec3f" width="60%" height="60%"><br>
+
+
+
+
 
 
 

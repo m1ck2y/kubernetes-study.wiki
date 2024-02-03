@@ -187,6 +187,34 @@ containers: 하위 입력 방식은 배열  <br>
 
 
  
+* ReplicaSets
+  
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/d65cbfdc-0f11-4d19-8e99-b7fb3849ed77)
+  * Replication Controller  vs  Replica Set 차이
+
+[Replication Controller]
+       
+    apiVersion: v1
+    kind: ReplicationController
+    metadata:
+       name: myapp-rc
+       labels:
+           app: myapp
+           type: front-end
+    spec:
+       templete:
+          <POD 내용> 
+       replicas: 3
+         
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/8eeba3e9-7eec-4afc-b839-5a6c83ded3d6) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8eeba3e9-7eec-4afc-b839-5a6c83ded3d6" width="20%" height="20%">
+<!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b6591c6a-95b3-4ca7-a74b-b1caaabc6e14)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b6591c6a-95b3-4ca7-a74b-b1caaabc6e14" width="20%" height="20%">
+
+
+       
+
+
 
 
 

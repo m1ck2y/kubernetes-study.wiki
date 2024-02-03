@@ -66,9 +66,103 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/751a68e3-a18d-4bfa-96b6-77d8068541dc)
 
 
-
-
+### 모의테스트
+controlplane ~ ➜ kubectl run nginx --image nginx
  
+controlplane ~ ➜  kubectl describe pod newpods-bnncs 
+Name:             newpods-bnncs
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             controlplane/192.2.87.9
+Start Time:       Sat, 03 Feb 2024 00:35:11 +0000
+Labels:           tier=busybox
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.12
+IPs:
+  IP:           10.42.0.12
+Controlled By:  ReplicaSet/newpods
+Containers:
+  busybox:
+    Container ID:  containerd://5481e267b839ae95c5493a200a9c368adb41f39d2ffc05a76d973100e01bd769
+    Image:         busybox
+    Image ID:      docker.io/library/busybox@sha256:6d9ac9237a84afe1516540f40a0fafdc86859b2141954b4d643af7066d598b74
+
+노드 확인 방법
+1.controlplane ~ ➜  kubectl describe pod newpods
+Name:             newpods-5x2mx
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             controlplane/192.2.87.9
+
+2. controlplane ~ ➜  kubectl get all -o wide
+NAME                READY   STATUS    RESTARTS   AGE     IP           NODE           NOMINATED NODE   READINESS GATES
+pod/nginx           1/1     Running   0          6m17s   10.42.0.9    controlplane   <none>           <none>
+pod/newpods-bnncs   1/1     Running   0          5m42s   10.42.0.12   controlplane   <none>           <none>
+pod/newpods-5x2mx   1/1     Running   0          5m42s   10.42.0.11   controlplane   <none>           <none>
+pod/newpods-95qrh   1/1     Running   0          5m42s   10.42.0.10   controlplane   <none>           <none>
+
+NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/kubernetes   ClusterIP   10.43.0.1    <none>        443/TCP   29m   <none>
+
+NAME                      DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES    SELECTOR
+replicaset.apps/newpods   3         3         3       5m42s   busybox      busybox   tier=busybox
+
+
+controlplane ~ ➜  kubectl get pods
+NAME            READY   STATUS             RESTARTS   AGE
+nginx           1/1     Running            0          7m16s
+newpods-bnncs   1/1     Running            0          6m41s
+newpods-5x2mx   1/1     Running            0          6m41s
+newpods-95qrh   1/1     Running            0          6m41s
+webapp          **1/2 **    ImagePullBackOff   0          28s
+
+controlplane ~ ✖ kubectl describe pod webapp
+Name:             webapp
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             controlplane/192.2.87.9
+Start Time:       Sat, 03 Feb 2024 00:41:24 +0000
+Labels:           <none>
+Annotations:      <none>
+Status:           Pending
+IP:               10.42.0.13
+IPs:
+  IP:  10.42.0.13
+Containers:
+  nginx:
+    Container ID:   containerd://bef1078321a05794f5c74a426a343a95811ca5b615b4428cc7b3dbfda4171269
+    **Image:          nginx**
+    Image ID:       docker.io/library/nginx@sha256:6eb953446a36ad7aaa1624ff7b0fba5c8f8742e13fbef572cda3cac202fcf4aa
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Sat, 03 Feb 2024 00:41:25 +0000
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro)
+
+ agentx:
+    Container ID:   
+    **Image:          agentx**
+    Image ID:       
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       ErrImagePull
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-p2b5w (ro)
+
+
+
 
 
 

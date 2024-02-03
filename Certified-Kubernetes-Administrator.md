@@ -11,7 +11,10 @@ https://github.com/mmumshad/kubernetes-the-hard-way
 https://github.com/kodekloudhub/certified-kubernetes-administrator-course    
  
 # Kubernetes Architecture        
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/656464ce-48a6-4a91-8a3f-dce878df3d2f)    
+<!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/656464ce-48a6-4a91-8a3f-dce878df3d2f) --> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/656464ce-48a6-4a91-8a3f-dce878df3d2f" width="50%" height="50%"> <br>
+
+    
 * 마스터 노드 - 워커노드 비교 설명    
 * 마스터 노드 : 컨테이너 화물선 비유    
   * 정보 저장 : etcd    
@@ -30,7 +33,8 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
     * 새서비스를 찾음, 전달     
     * iptable 규칙 룰 생성    
    
-  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/e54d71e6-198c-40c3-a56f-01e05c73d6c6)    
+  ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/e54d71e6-198c-40c3-a56f-01e05c73d6c6)   
+
 
 
 * Pod    

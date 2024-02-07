@@ -1,21 +1,21 @@
 # A
-https://hey-mozi2.tistory.com/126
-https://hey-mozi2.tistory.com/123
-https://hey-mozi2.tistory.com/119 (v1.25 -> v1.26, Master-node 만 업그레이드, ubuntu 기준으로 apt-get 활용한 업데이트 명령어 수행)
-https://hey-mozi2.tistory.com/117 ( 변칙 추가항목 : 기존 10Mi에서 70Mi로 변경시키기 추가됨 )
-https://hey-mozi2.tistory.com/115
-https://hey-mozi2.tistory.com/110
-https://hey-mozi2.tistory.com/109
-https://hey-mozi2.tistory.com/108
-https://hey-mozi2.tistory.com/107
-https://hey-mozi2.tistory.com/105
-https://hey-mozi2.tistory.com/102
-https://hey-mozi2.tistory.com/101 ( 2개 컨테이너 생성으로 변형 )
-https://hey-mozi2.tistory.com/98 (Backup 만 함. Restore 없음)
-https://hey-mozi2.tistory.com/129
-Deploy된 pods에 설정된 Replicas 3개를 5개로 변경하라는 문제
-Node01에 Cordon 시킨 후 Drain 후 Uncordon 시키기 문제
-https://cumulus.tistory.com/103?category=1022470 (reschedule 문제)
+https://hey-mozi2.tistory.com/126    
+https://hey-mozi2.tistory.com/123    
+https://hey-mozi2.tistory.com/119 (v1.25 -> v1.26, Master-node 만 업그레이드, ubuntu 기준으로 apt-get 활용한 업데이트 명령어 수행)    
+https://hey-mozi2.tistory.com/117 ( 변칙 추가항목 : 기존 10Mi에서 70Mi로 변경시키기 추가됨 )    
+https://hey-mozi2.tistory.com/115    
+https://hey-mozi2.tistory.com/110    
+https://hey-mozi2.tistory.com/109    
+https://hey-mozi2.tistory.com/108    
+https://hey-mozi2.tistory.com/107    
+https://hey-mozi2.tistory.com/105    
+https://hey-mozi2.tistory.com/102    
+https://hey-mozi2.tistory.com/101 ( 2개 컨테이너 생성으로 변형 )    
+https://hey-mozi2.tistory.com/98 (Backup 만 함. Restore 없음)    
+https://hey-mozi2.tistory.com/129    
+Deploy된 pods에 설정된 Replicas 3개를 5개로 변경하라는 문제    
+Node01에 Cordon 시킨 후 Drain 후 Uncordon 시키기 문제    
+https://cumulus.tistory.com/103?category=1022470 (reschedule 문제)    
 
 
 # B

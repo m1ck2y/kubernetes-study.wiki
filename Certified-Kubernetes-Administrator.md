@@ -614,10 +614,12 @@ Tip!
 ---
 
 * Kubectl Apply
-
+  * 라이브 구성 정보는 메모리에 있음
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1055555f-a178-4323-a0bc-0a613fdd323a)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1055555f-a178-4323-a0bc-0a613fdd323a)" width="70%" height="70%"><br>
-
+  * 마지막 업데이트된 구성 정보는 라이브 수정 정보에 주석으로 저장 되어 있음. Apply 적용시만 해당 됨
+<!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/cf8bd781-92cb-40f1-a744-85456aabd4c9)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/cf8bd781-92cb-40f1-a744-85456aabd4c9)" width="70%" height="70%"><br>
 
 
 

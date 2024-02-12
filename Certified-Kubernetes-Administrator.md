@@ -420,6 +420,34 @@ Service yaml 만들기
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1e09cb05-779c-45a6-ab10-bd8ce8cc222a)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1e09cb05-779c-45a6-ab10-bd8ce8cc222a)" width="60%" height="60%"><br>
 
+---
+### 모의 시험
+
+    controlplane ~  kubectl get pods --all-namespaces
+    NAMESPACE       NAME                                     READY   STATUS             RESTARTS       AGE
+    kube-system     coredns-77ccd57875-m6tsq                 1/1     Running            0              46m
+    kube-system     local-path-provisioner-957fdf8bc-9x54g   1/1     Running            0              46m
+    kube-system     helm-install-traefik-crd-zrlws           0/1     Completed          0              46m
+    kube-system     helm-install-traefik-t2th9               0/1     Completed          1              46m
+    kube-system     svclb-traefik-e8068ce0-2thxc             2/2     Running            0              46m
+    kube-system     traefik-84745cf649-p2ps8                 1/1     Running            0              46m
+    kube-system     metrics-server-54dc485875-98vkp          1/1     Running            0              46m
+    marketing       redis-db                                 1/1     Running            0              37m
+    dev             redis-db                                 1/1     Running            0              37m
+    marketing       blue                                     1/1     Running            0              37m
+    finance         payroll                                  1/1     Running            0              37m
+    manufacturing   red-app                                  1/1     Running            0              37m
+    finance         redis                                    1/1     Running            0              30m
+    finance         redis2                                   1/1     Running            0              3m1s
+    finance         redis3                                   1/1     Running            0              2m6s
+    finance         pod                                      0/1     CrashLoopBackOff   11 (89s ago)   33m
+    research        dna-1                                    0/1     CrashLoopBackOff   12 (63s ago)   37m
+    research        dna-2                                    0/1     CrashLoopBackOff   12 (54s ago)   37m
+
+
+
+---
+
 
 
 

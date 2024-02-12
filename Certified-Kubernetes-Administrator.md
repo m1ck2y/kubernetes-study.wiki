@@ -383,10 +383,23 @@ Service yaml 만들기
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/98226f74-1fdf-4062-bbff-b5a9de35bd43)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/98226f74-1fdf-4062-bbff-b5a9de35bd43)" width="50%" height="50%"><br>
 
-
-
-
-
 ---
+ 
+  * Namespace : 기업, 엔터프라이즈 경우 네임스페이스 분리
+    * default: 
+    * kube-system : 네트워킹, DNS 등 사용자 접근 차
+    * kube-public : 모든 사용자의 리소스 생성되는 곳
 
+    * 분리 예시 : Dev,  Prod
+      * Resource Limits  : 누가 무엇을 할수 있을지 정의
+
+    * DNS
+      * mysql.connect("db-service)
+      * mysql.connect("db-service.dev.svc.cluster.local")
+
+      
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/9c3b01b7-dd26-4f59-a374-94e2ee524dc0) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9c3b01b7-dd26-4f59-a374-94e2ee524dc0)" width="50%" height="50%"><br>
+
+   
 

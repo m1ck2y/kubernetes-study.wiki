@@ -486,6 +486,30 @@ Service yaml 만들기
 
 ---
 
+* Imperative vs Declarative
+  * Imperative : 명령형
+    
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/46b2f658-b2e4-4e29-a67b-0221f3679241) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/46b2f658-b2e4-4e29-a67b-0221f3679241)" width="30%" height="30%"><br>
+
+
+
+
+
+   * Declarative : 선언형
+
+    
+
+
+
+
+
+
+
+
+ 
+
+
 
 
 

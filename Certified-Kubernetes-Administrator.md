@@ -334,3 +334,10 @@ containers: 하위 입력 방식은 배열  <br>
               - name: httpd-frontend
                 image: httpd:2.4-alpine
 ---
+
+* Service
+
+   * NodePort
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/dc57e0bd-1823-463a-983b-b4f99ce5d5cc) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/dc57e0bd-1823-463a-983b-b4f99ce5d5cc" width="70%" height="70%"><br>
+

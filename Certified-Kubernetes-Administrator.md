@@ -404,4 +404,15 @@ Service yaml 만들기
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/29a580bc-156b-42ad-aabf-fb594596ac52)" width="50%" height="50%"><br>
 
    
+    kubectl get pods -namespace=kube-system 
+    kubectl create -f pod-definition.yaml --namespace=dev  or yaml 팡일  metadata 섹션에 명시 namespace: dev
+
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/48503114-e34c-4082-b6de-efe1e2af0f2f)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/48503114-e34c-4082-b6de-efe1e2af0f2f)" width="60%" height="60%"><br>
+
+
+
+
+
+
 

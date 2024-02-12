@@ -509,11 +509,14 @@ Service yaml 만들기
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/2768b4af-ee26-4d6a-83f0-cc28302394e0)" width="50%" height="50%"><br>
 
    * Declarative : 선언형
+     * 오류가 나지 않는다 
 
      kubectl apply -f nginx.yaml
-
+   
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/26f0b41e-a9af-4001-9697-46dfc7e1a415)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/26f0b41e-a9af-4001-9697-46dfc7e1a415)" width="50%" height="50%"><br>
     
-
+    
 
 
 

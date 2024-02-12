@@ -350,4 +350,11 @@ containers: 하위 입력 방식은 배열  <br>
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/351e8075-5a37-48d1-8c4b-698575e58a79" width="80%" height="80%"><br>
 
 
+   * Load Balancer
+      * CSP 지원시
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/28e1bb2a-e3bf-47b1-882d-d4756a8d6a45)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/28e1bb2a-e3bf-47b1-882d-d4756a8d6a45" width="50%" height="50%"><br>
+
+
+
 

@@ -517,6 +517,65 @@ Service yaml 만들기
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/26f0b41e-a9af-4001-9697-46dfc7e1a415)" width="50%" height="50%"><br>
     
     
+---
+### 모의 시험
+Tip!
+
+    --dry-run
+    --dry-run=client : 테스트로 돌려보는 경우
+    -o yaml          : yaml 포맷으로 보여주기
+
+## POD
+### Create an NGINX Pod
+
+    kubectl run nginx --image=nginx
+
+
+
+### Generate POD Manifest YAML file (-o yaml). Don't create it(--dry-run)
+
+    kubectl run nginx --image=nginx --dry-run=client -o yaml
+
+
+
+## Deployment
+### Create a deployment
+
+    kubectl create deployment --image=nginx nginx
+
+
+
+### Generate Deployment YAML file (-o yaml). Don't create it(--dry-run)
+
+    kubectl create deployment --image=nginx nginx --dry-run=client -o yaml
+
+
+
+### Generate Deployment with 4 Replicas
+
+    kubectl create deployment nginx --image=nginx --replicas=4
+    kubectl scale deployment nginx --replicas=4
+
+### Another way to do this is to save the YAML definition to a file and modify
+
+    kubectl create deployment nginx --image=nginx --dry-run=client -o yaml > nginx-deployment.yaml
+
+
+## Service
+### Create a Service named redis-service of type ClusterIP to expose pod redis on port 6379
+
+    kubectl expose pod redis --port=6379 --name redis-service --dry-run=client -o yaml
+    kubectl create service clusterip redis --tcp=6379:6379 --dry-run=client -o yaml 
+
+### Create a Service named nginx of type NodePort to expose pod nginx's port 80 on port 30080 on the nodes:
+
+    kubectl expose pod nginx --type=NodePort --port=80 --name=nginx-service --dry-run=client -o yaml
+    kubectl create service nodeport nginx --tcp=80:80 --node-port=30080 --dry-run=client -o yaml
+
+---
+
+
+
 
 
 

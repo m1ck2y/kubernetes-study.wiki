@@ -340,4 +340,6 @@ containers: 하위 입력 방식은 배열  <br>
    * NodePort
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/dc57e0bd-1823-463a-983b-b4f99ce5d5cc) -->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/dc57e0bd-1823-463a-983b-b4f99ce5d5cc" width="70%" height="70%"><br>
-
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b05a4f75-69df-47bb-869a-7c1c1f5fff77)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b05a4f75-69df-47bb-869a-7c1c1f5fff77" width="70%" height="70%"><br>
+    

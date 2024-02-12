@@ -423,7 +423,7 @@ Service yaml 만들기
 ---
 ### 모의 시험
 
-    controlplane ~  kubectl get pods --all-namespaces
+    1. controlplane ~  kubectl get pods --all-namespaces
     NAMESPACE       NAME                                     READY   STATUS             RESTARTS       AGE
     kube-system     coredns-77ccd57875-m6tsq                 1/1     Running            0              46m
     kube-system     local-path-provisioner-957fdf8bc-9x54g   1/1     Running            0              46m
@@ -443,6 +443,34 @@ Service yaml 만들기
     finance         pod                                      0/1     CrashLoopBackOff   11 (89s ago)   33m
     research        dna-1                                    0/1     CrashLoopBackOff   12 (63s ago)   37m
     research        dna-2                                    0/1     CrashLoopBackOff   12 (54s ago)   37m
+
+
+
+
+    2. controlplane ~ ➜  kubectl get pods -A
+    NAMESPACE       NAME                                     READY   STATUS             RESTARTS         AGE
+    kube-system     coredns-77ccd57875-m6tsq                 1/1     Running            0                49m
+    kube-system     local-path-provisioner-957fdf8bc-9x54g   1/1     Running            0                49m
+    kube-system     helm-install-traefik-crd-zrlws           0/1     Completed          0                49m
+    kube-system     helm-install-traefik-t2th9               0/1     Completed          1                49m
+    kube-system     svclb-traefik-e8068ce0-2thxc             2/2     Running            0                49m
+    kube-system     traefik-84745cf649-p2ps8                 1/1     Running            0                49m
+    kube-system     metrics-server-54dc485875-98vkp          1/1     Running            0                49m
+    marketing       redis-db                                 1/1     Running            0                40m
+    dev             redis-db                                 1/1     Running            0                40m
+    marketing       blue                                     1/1     Running            0                40m
+    finance         payroll                                  1/1     Running            0                40m
+    manufacturing   red-app                                  1/1     Running            0                40m
+    finance         redis                                    1/1     Running            0                33m
+    finance         redis2                                   1/1     Running            0                5m31s
+    finance         redis3                                   1/1     Running            0                4m36s
+    finance         pod                                      0/1     CrashLoopBackOff   11 (3m59s ago)   35m
+    research        dna-1                                    0/1     CrashLoopBackOff   12 (3m33s ago)   40m
+    research        dna-2                                    0/1     CrashLoopBackOff   12 (3m24s ago)   40m
+
+
+
+
 
 
 

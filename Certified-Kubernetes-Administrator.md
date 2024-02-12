@@ -355,6 +355,36 @@ containers: 하위 입력 방식은 배열  <br>
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/28e1bb2a-e3bf-47b1-882d-d4756a8d6a45)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/28e1bb2a-e3bf-47b1-882d-d4756a8d6a45" width="70%" height="70%"><br>
 
+---
+### 모의 시험
 
+Service yaml 만들기
+
+
+    apiVersion: v1
+    kind: Service
+    metadata:
+       name: xxx-service
+    spec:
+      type: NordPort
+      ports:
+        - nodeport:
+        - port:
+        - targetport:
+      selector:
+         Labels:
+            app: xxx
+
+    
+       
+
+
+
+
+
+
+
+
+---
 
 

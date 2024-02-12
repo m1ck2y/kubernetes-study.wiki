@@ -498,8 +498,11 @@ Service yaml 만들기
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/627f70ab-a8f7-431f-a661-c36798117175)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/627f70ab-a8f7-431f-a661-c36798117175)" width="30%" height="30%"><br>
 
-    메니패스트 , 에디트로 응용
+    니패스트 , 에디트로 응용
     에디트시 메모리만 변환되므로 주의를 해야 한다
+    다만 edit 로 진행 후 
+    kubectl replace -f nginx.yaml 방식으로 설정을 기록한다
+    kubectl repplace --force -f nginx.yaml
 
 
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/2768b4af-ee26-4d6a-83f0-cc28302394e0)-->

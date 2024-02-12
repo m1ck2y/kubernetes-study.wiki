@@ -572,6 +572,35 @@ Tip!
     kubectl expose pod nginx --type=NodePort --port=80 --name=nginx-service --dry-run=client -o yaml
     kubectl create service nodeport nginx --tcp=80:80 --node-port=30080 --dry-run=client -o yaml
 
+[Lab : Service]
+
+    1. kubectl run nginx-pod --image=nginx:alpine
+
+    2. kubectl run redis --image=redis:alpine --labels="tier=db"
+
+    3. Usage: kubectl create service clusterip NAME [--tcp=<port>:<targetPort>] [--dry-run=server|client|none][options]
+       kubectl create service clusterip redis-service --tcp=6379
+
+    4. Usage:  kubectl create deployment NAME --image=image -- [COMMAND] [args...] [options]
+       kubectl create deployment webapp --image=kodekloud/webapp-color --replicas=3
+
+    5. Usage:   kubectl run NAME --image=image [--env="key=value"] [--port=port] [--dry-run=server|client][--overrides=inline-json] [--command] -- [COMMAND] [args...] [options]
+       kubectl run custom-nginx --image=nginx --port=8080
+
+    6. Usage:  kubectl create namespace NAME [--dry-run=server|client|none] [options]
+       kubectl create deployment redis-deploy --image=redis --replicas=2 --namespace=dev-ns
+
+    7. 1) kubectl run httpd --image=httpd:alpine --namespace=default
+       2) Usage: kubectl create service clusterip NAME [--tcp=<port>:<targetPort>] [--dry-run=server|client|none][options]
+          kubectl create service clusterip httpd --tcp=80:80 -o yaml > clusterip_svc.yaml
+          yaml 로 전환 후 selector 의 labels 값을 수정 후 apply 적용
+
+
+
+
+
+
+
 ---
 
 

@@ -406,11 +406,15 @@ Service yaml 만들기
    
     kubectl get pods -namespace=kube-system 
     kubectl create -f pod-definition.yaml --namespace=dev  or yaml 팡일  metadata 섹션에 명시 namespace: dev
+    kubectl config set-context $(kubectl config current-context) --namespace=dev
 
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/48503114-e34c-4082-b6de-efe1e2af0f2f)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/48503114-e34c-4082-b6de-efe1e2af0f2f)" width="60%" height="60%"><br>
 
-
+  * 네임스페이스 변경
+   
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f17c768f-55c8-4903-b7f8-fe5fa3fda846)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f17c768f-55c8-4903-b7f8-fe5fa3fda846)" width="60%" height="60%"><br>
 
 
 

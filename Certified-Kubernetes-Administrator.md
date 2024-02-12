@@ -416,6 +416,9 @@ Service yaml 만들기
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f17c768f-55c8-4903-b7f8-fe5fa3fda846)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f17c768f-55c8-4903-b7f8-fe5fa3fda846)" width="60%" height="60%"><br>
 
+   * Resource Quota
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1e09cb05-779c-45a6-ab10-bd8ce8cc222a)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1e09cb05-779c-45a6-ab10-bd8ce8cc222a)" width="60%" height="60%"><br>
 
 
 

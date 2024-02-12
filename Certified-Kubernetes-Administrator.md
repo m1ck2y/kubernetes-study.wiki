@@ -343,3 +343,10 @@ containers: 하위 입력 방식은 배열  <br>
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b05a4f75-69df-47bb-869a-7c1c1f5fff77)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b05a4f75-69df-47bb-869a-7c1c1f5fff77" width="70%" height="70%"><br>
     
+   * Cluster IP
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/3327a21e-de5a-49bc-9611-d4f852f441e9)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3327a21e-de5a-49bc-9611-d4f852f441e9" width="20%" height="20%"><br>
+
+
+
+

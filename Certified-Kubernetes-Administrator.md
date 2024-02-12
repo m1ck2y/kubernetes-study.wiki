@@ -616,7 +616,7 @@ Tip!
 * Kubectl Apply
 
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1055555f-a178-4323-a0bc-0a613fdd323a)-->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1055555f-a178-4323-a0bc-0a613fdd323a)" width="60%" height="60%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1055555f-a178-4323-a0bc-0a613fdd323a)" width="70%" height="70%"><br>
 
 
 

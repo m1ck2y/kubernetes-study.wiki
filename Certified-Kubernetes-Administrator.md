@@ -577,9 +577,16 @@ Tip!
     1. kubectl run nginx-pod --image=nginx:alpine
 
     2. kubectl run redis --image=redis:alpine --labels="tier=db"
+       sample : kubectl run hazelcast --image=hazelcast/hazelcast --labels="app=hazelcast,env=prod"
 
     3. Usage: kubectl create service clusterip NAME [--tcp=<port>:<targetPort>] [--dry-run=server|client|none][options]
        kubectl create service clusterip redis-service --tcp=6379
+
+       expose 명령어도 가능 : labels 과 selector 를 맞출수 있
+       kubectl expose pod  redis --port 6379 --name redis-service
+
+
+ pod (po), service (svc), replicationcontroller (rc), deployment (deploy), replicaset (rs)
 
     4. Usage:  kubectl create deployment NAME --image=image -- [COMMAND] [args...] [options]
        kubectl create deployment webapp --image=kodekloud/webapp-color --replicas=3
@@ -590,12 +597,15 @@ Tip!
     6. Usage:  kubectl create namespace NAME [--dry-run=server|client|none] [options]
        kubectl create deployment redis-deploy --image=redis --replicas=2 --namespace=dev-ns
 
-    7. 1) kubectl run httpd --image=httpd:alpine --namespace=default
+    7. 0) run 명령어 옵션에 expose=true 설정하면 자동으로 ClusterIP 생김
+          kubectl run httpd --image=httpd:alpine --port=80 --expose=true
+       1) kubectl run httpd --image=httpd:alpine --namespace=default
        2) Usage: kubectl create service clusterip NAME [--tcp=<port>:<targetPort>] [--dry-run=server|client|none][options]
           kubectl create service clusterip httpd --tcp=80:80 -o yaml > clusterip_svc.yaml
           yaml 로 전환 후 selector 의 labels 값을 수정 후 apply 적용
 
-
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c97e4344-220b-4ba5-8915-3687b16353e8) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c97e4344-220b-4ba5-8915-3687b16353e8)" width="30%" height="30%"><br>
 
 
 

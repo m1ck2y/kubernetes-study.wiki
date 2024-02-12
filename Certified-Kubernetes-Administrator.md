@@ -58,7 +58,7 @@ https://github.com/kodekloudhub/certified-kubernetes-administrator-course
 
 
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/751a68e3-a18d-4bfa-96b6-77d8068541dc)
-
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/751a68e3-a18d-4bfa-96b6-77d8068541dc)" width="60%" height="60%"><br>
 ---
 ### 모의테스트
 1. controlplane ~ ➜ kubectl run nginx --image nginx    
@@ -189,7 +189,10 @@ containers: 하위 입력 방식은 배열  <br>
  
 * ReplicaSets
   
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/d65cbfdc-0f11-4d19-8e99-b7fb3849ed77)
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/d65cbfdc-0f11-4d19-8e99-b7fb3849ed77)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d65cbfdc-0f11-4d19-8e99-b7fb3849ed77" width="40%" height="40%"> <br>
+
+
   * Replication Controller  vs  Replica Set 차이
 
 [Replication Controller]
@@ -339,15 +342,15 @@ containers: 하위 입력 방식은 배열  <br>
 
    * NodePort
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/dc57e0bd-1823-463a-983b-b4f99ce5d5cc) -->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/dc57e0bd-1823-463a-983b-b4f99ce5d5cc" width="70%" height="70%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/dc57e0bd-1823-463a-983b-b4f99ce5d5cc" width="60%" height="60%"><br>
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b05a4f75-69df-47bb-869a-7c1c1f5fff77)-->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b05a4f75-69df-47bb-869a-7c1c1f5fff77" width="70%" height="70%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b05a4f75-69df-47bb-869a-7c1c1f5fff77" width="60%" height="60%"><br>
     
    * Cluster IP
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/3327a21e-de5a-49bc-9611-d4f852f441e9)-->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3327a21e-de5a-49bc-9611-d4f852f441e9" width="50%" height="50%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3327a21e-de5a-49bc-9611-d4f852f441e9" width="40%" height="40%"><br>
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/351e8075-5a37-48d1-8c4b-698575e58a79)-->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/351e8075-5a37-48d1-8c4b-698575e58a79" width="80%" height="80%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/351e8075-5a37-48d1-8c4b-698575e58a79" width="70%" height="70%"><br>
 
 
    * Load Balancer
@@ -495,8 +498,12 @@ Service yaml 만들기
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/627f70ab-a8f7-431f-a661-c36798117175)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/627f70ab-a8f7-431f-a661-c36798117175)" width="30%" height="30%"><br>
 
+    메니패스트 , 에디트로 응용
+    에디트시 메모리만 변환되므로 주의를 해야 한다
 
 
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/2768b4af-ee26-4d6a-83f0-cc28302394e0)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/2768b4af-ee26-4d6a-83f0-cc28302394e0)" width="50%" height="50%"><br>
 
    * Declarative : 선언형
 

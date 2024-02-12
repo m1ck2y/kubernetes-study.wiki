@@ -377,9 +377,11 @@ Service yaml 만들기
 
     
        
-
-
-
+* Endpoint
+  * Service 가 selector labels 명시되어 바라보는 대상 정보 포인
+     * 파드의 정보와 맞지 않으면 Endpoint 정보는 0 이 될 수 있다
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/98226f74-1fdf-4062-bbff-b5a9de35bd43)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/98226f74-1fdf-4062-bbff-b5a9de35bd43)" width="50%" height="50%"><br>
 
 
 

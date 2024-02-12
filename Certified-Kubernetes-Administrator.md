@@ -446,7 +446,6 @@ Service yaml 만들기
 
 
 
-
     2. controlplane ~ ➜  kubectl get pods -A
     NAMESPACE       NAME                                     READY   STATUS             RESTARTS         AGE
     kube-system     coredns-77ccd57875-m6tsq                 1/1     Running            0                49m
@@ -470,8 +469,19 @@ Service yaml 만들기
 
 
 
+    3. kubectl get svc -n=marketing    " 서비스를 확인 했어야 함!!!"
+    NAME           TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+    blue-service   NodePort   10.43.247.189   <none>        8080:30082/TCP   43m
+    db-service     NodePort   10.43.60.44     <none>        6379:30893/TCP   43m
 
 
+
+    4. kubectl get all -n=dev
+    NAME           READY   STATUS    RESTARTS   AGE
+    pod/redis-db   1/1     Running   0          45m
+
+    NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+    service/db-service   ClusterIP   10.43.160.216   <none>        6379/TCP   45m
 
 
 ---

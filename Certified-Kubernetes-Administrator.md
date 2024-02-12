@@ -400,6 +400,8 @@ Service yaml 만들기
       
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/9c3b01b7-dd26-4f59-a374-94e2ee524dc0) -->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9c3b01b7-dd26-4f59-a374-94e2ee524dc0)" width="50%" height="50%"><br>
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/29a580bc-156b-42ad-aabf-fb594596ac52)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/29a580bc-156b-42ad-aabf-fb594596ac52)" width="50%" height="50%"><br>
 
    
 

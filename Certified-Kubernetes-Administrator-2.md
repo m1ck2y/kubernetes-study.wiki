@@ -246,11 +246,7 @@ Controlplane Taints
 
 
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1ed9e6e6-58e8-411b-b651-773d88f2c1e6)-->
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1ed9e6e6-58e8-411b-b651-773d88f2c1e6)" width="30%" height="30%"> <br>
-
-
-
-
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1ed9e6e6-58e8-411b-b651-773d88f2c1e6)" width="40%" height="40%"> <br>
 
 
 ---

@@ -181,7 +181,53 @@ How many objects are in the prod environment including PODs, ReplicaSets and any
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/3d4d82d4-19ce-4d0c-8ec2-cdf2de3d08bf)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3d4d82d4-19ce-4d0c-8ec2-cdf2de3d08bf)" width="50%" height="50%"> <br>
 
+---
+모의테스트
 
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/28ad3c5f-2937-4313-a988-c1276726c8e5)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/28ad3c5f-2937-4313-a988-c1276726c8e5)" width="50%" height="50%"> <br>
+
+
+Taint 설정
+
+    Usage:
+     kubectl taint NODE NAME KEY_1=VAL_1:TAINT_EFFECT_1 ... KEY_N=VAL_N:TAINT_EFFECT_N [options]
+
+    controlplane ~ ➜  kubectl taint node node01 spray=mortein:NoSchedule
+    node/node01 tainted
+
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/fbfa25df-139d-4501-b669-e18e03ca11f5)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fbfa25df-139d-4501-b669-e18e03ca11f5)" width="50%" height="50%"> <br>
+
+
+    Usage:
+      kubectl run NAME --image=image [--env="key=value"] [--port=port] [--dry-run=server|client] [--overrides=inline-json]
+      [--command] -- [COMMAND] [args...] [options]
+
+     controlplane ~ ➜  kubectl run mosquito --image=nginx
+     pod/mosquito created
+
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/57c950c4-ab49-4cb5-a7a7-c5c59e74ad43)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/57c950c4-ab49-4cb5-a7a7-c5c59e74ad43)" width="50%" height="50%"> <br>
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
 
 
 

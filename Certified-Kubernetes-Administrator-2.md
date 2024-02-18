@@ -34,10 +34,9 @@ Why is Pending?
     pod "nginx" deleted
     pod/nginx replaced
 
-
-
-
-
-
-
 ---
+
+
+# Labels & Selector
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/ebeb82a5-7b1d-4a47-bfff-665edfa79dbd)
+

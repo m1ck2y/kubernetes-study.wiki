@@ -40,3 +40,5 @@ Why is Pending?
 # Labels & Selector
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/ebeb82a5-7b1d-4a47-bfff-665edfa79dbd) -->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ebeb82a5-7b1d-4a47-bfff-665edfa79dbd" width="50%" height="50%"> <br>
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/6bbf398c-b99c-4dfa-8a9d-413ee1b8b397)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6bbf398c-b99c-4dfa-8a9d-413ee1b8b397" width="50%" height="50%"> <br>

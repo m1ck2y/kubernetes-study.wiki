@@ -49,6 +49,10 @@ Why is Pending?
 <br>
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/417cbdba-e68e-4880-8b75-2e3868d4f71d) -->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/417cbdba-e68e-4880-8b75-2e3868d4f71d" width="50%" height="50%"> <br>
+<br>
+Annotations : 이름, 버전, 빌드 정보, 전화 번호, 이메일ID 
+
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/24f2259c-6d0b-4bab-9ecb-524f5ac57570)
 
 
 

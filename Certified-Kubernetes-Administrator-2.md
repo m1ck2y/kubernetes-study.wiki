@@ -170,6 +170,16 @@ How many objects are in the prod environment including PODs, ReplicaSets and any
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c0b5d438-8d35-4e0b-b2ab-d93a9b679d5f)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c0b5d438-8d35-4e0b-b2ab-d93a9b679d5f)" width="20%" height="20%"> <br>
 
+### Taint - NoExecute
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/36abc9df-f02f-4492-99d8-5f8ffb25be88)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/36abc9df-f02f-4492-99d8-5f8ffb25be88)" width="30%" height="30%"> <br>
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/a648d54d-0a49-4ffb-b1c0-565a71d3c8fc)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/a648d54d-0a49-4ffb-b1c0-565a71d3c8fc)" width="30%" height="30%"> <br>
+
+### Master Node 
+- 포드 지정을 막아 둠
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/3d4d82d4-19ce-4d0c-8ec2-cdf2de3d08bf)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3d4d82d4-19ce-4d0c-8ec2-cdf2de3d08bf)" width="50%" height="50%"> <br>
 
 
 

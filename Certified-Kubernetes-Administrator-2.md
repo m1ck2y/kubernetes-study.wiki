@@ -13,10 +13,26 @@
 ---
 모의 테스트
 
-    nodeName:
+    nodeName: 수동 지정
+
+Why is Pending?
+
+    controlplane ~ ➜  kubectl get pod -n kube-system 
+    NAME                                   READY   STATUS    RESTARTS   AGE
+    coredns-69f9c977-w7px8                 1/1     Running   0          6m53s
+    coredns-69f9c977-x8lzx                 1/1     Running   0          6m53s
+    etcd-controlplane                      1/1     Running   0          7m11s
+    kube-apiserver-controlplane            1/1     Running   0          7m6s
+    kube-controller-manager-controlplane   1/1     Running   0          7m6s
+    kube-proxy-c2wrr                       1/1     Running   0          6m25s
+    kube-proxy-llbsq                       1/1     Running   0          6m53s
 
 
+=> No Scheduler Present
 
+    controlplane ~ ✖ kubectl replace --force -f nginx.yaml 
+    pod "nginx" deleted
+    pod/nginx replaced
 
 
 

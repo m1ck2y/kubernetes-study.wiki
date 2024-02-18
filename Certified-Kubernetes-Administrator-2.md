@@ -52,8 +52,8 @@ Why is Pending?
 <br>
 Annotations : 이름, 버전, 빌드 정보, 전화 번호, 이메일ID 
 
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/24f2259c-6d0b-4bab-9ecb-524f5ac57570)
-
+<!--![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/24f2259c-6d0b-4bab-9ecb-524f5ac57570)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/24f2259c-6d0b-4bab-9ecb-524f5ac57570" width="50%" height="50%"> <br>
 
 
 

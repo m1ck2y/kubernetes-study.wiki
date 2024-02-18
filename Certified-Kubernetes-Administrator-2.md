@@ -147,6 +147,33 @@ How many objects are in the prod environment including PODs, ReplicaSets and any
 
 ---
 
+# Taints and Tolerations
+- 한노드에 어떤 포드로 스케줄링 할 수 있는지 제한을 설정하기 위해 사용
+  - Taint : 노드 설정
+  - Toleration : 포드 설정
+
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c9dc7267-2da5-432c-9bbc-2bdc2cef1c41) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c9dc7267-2da5-432c-9bbc-2bdc2cef1c41)" width="50%" height="50%"> <br>
+
+
+### Taints - Node
+- NoSchedule : 포드에 올릴 예정이 없다
+- PreferNoSchedule : 노드에 포드를 설치하는 걸 피하려 하겠지만 장담할 수 없다
+- NoExecute : 실행 불가, 새포드가 노드에서 지정되지 않고 노드 위의 기존 포드가 있다면 사용자가 거부하면 퇴거해야 한다
+
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f077c1d0-0c9b-4da1-914f-05b8ff7c21fa)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f077c1d0-0c9b-4da1-914f-05b8ff7c21fa)" width="50%" height="50%"> <br>
+
+### Tolerations - PODs
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/3c626a7a-bb0f-4c01-8680-90590eb6872e)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3c626a7a-bb0f-4c01-8680-90590eb6872e)" width="30%" height="30%"> <br>
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c0b5d438-8d35-4e0b-b2ab-d93a9b679d5f)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c0b5d438-8d35-4e0b-b2ab-d93a9b679d5f)" width="20%" height="20%"> <br>
+
+
+
+
+
 
 
 

@@ -212,15 +212,41 @@ Taint 설정
      
 
 
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: bee
+      name: bee
+    spec:
+      containers:
+      - image: nginx
+        name: bee
+        resources: {}
+      tolerations:
+        - key: "spray"
+          operator: "Equal"
+          value: "mortein"
+          effect: "NoSchedule"
 
 
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c5074772-c3db-4a29-9595-9bb76297fc93) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c5074772-c3db-4a29-9595-9bb76297fc93)" width="50%" height="50%"> <br>
 
 
+Controlplane Taints
+
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/8f80dca9-b343-4f7f-8dd3-b198f26d741f)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8f80dca9-b343-4f7f-8dd3-b198f26d741f)" width="50%" height="50%"> <br>
 
 
+    controlplane ~ ➜  kubectl taint node controlplane node-role.kubernetes.io/control-plane:NoSchedule-
+    node/controlplane untainted
 
 
-
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1ed9e6e6-58e8-411b-b651-773d88f2c1e6)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1ed9e6e6-58e8-411b-b651-773d88f2c1e6)" width="30%" height="30%"> <br>
 
 
 

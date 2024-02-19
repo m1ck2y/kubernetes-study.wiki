@@ -1,4 +1,7 @@
 # Scheduling
+
+## Manual Scheduling
+
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/786d5fea-433f-4154-a42e-ba7014a77b5c)
 
 - 스케줄러는 바인딩 개체를 생성하고 포드의 바인딩 API에 게시 요청
@@ -37,7 +40,7 @@ Why is Pending?
 ---
 
 
-# Labels & Selector
+## Labels & Selector
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/ebeb82a5-7b1d-4a47-bfff-665edfa79dbd) -->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ebeb82a5-7b1d-4a47-bfff-665edfa79dbd" width="50%" height="50%"> <br>
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/6bbf398c-b99c-4dfa-8a9d-413ee1b8b397)-->
@@ -147,7 +150,7 @@ How many objects are in the prod environment including PODs, ReplicaSets and any
 
 ---
 
-# Taints and Tolerations
+## Taints and Tolerations
 - 한노드에 어떤 포드로 스케줄링 할 수 있는지 제한을 설정하기 위해 사용
   - Taint : 노드 설정
   - Toleration : 포드 설정

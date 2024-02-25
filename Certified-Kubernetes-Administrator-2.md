@@ -336,8 +336,8 @@ _deployment 만들기 _
           - image: nginx
             name: nginx
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1a143dd0-75bd-4cf5-9957-d9a64448c9a7)" width="40%" height="40%"><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d7a90539-ad2a-4afa-9a02-1842e4541182)" width="40%" height="40%"><br>
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/61f2e231-6fc0-40c0-9bdc-cb2ed840b83b)" width="40%" height="40%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1a143dd0-75bd-4cf5-9957-d9a64448c9a7)" width="45%" height="45%"><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d7a90539-ad2a-4afa-9a02-1842e4541182)" width="45%" height="45%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/61f2e231-6fc0-40c0-9bdc-cb2ed840b83b)" width="45%" height="45%"><br>
 
 
 
@@ -374,8 +374,8 @@ _Set Affinity_
                     values:
                     - blue
 
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b43d74d7-87c2-4400-8873-49a3b7f97fc7)
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b43d74d7-87c2-4400-8873-49a3b7f97fc7)" width="45%" height="45%"><br>
 
 
 

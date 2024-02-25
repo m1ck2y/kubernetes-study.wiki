@@ -513,49 +513,77 @@ _Set Affinity_
 
 ---
 모의 테스트
-* namespace 에서 데몬셋 찾기
 
-   kubectl get daemonsets -A
+namespace 에서 데몬셋 찾기
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/321668b5-3d22-46ad-911b-07e911276c74)" width="45%" height="45%"> <br>
+    kubectl get daemonsets -A
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d0fe2765-e843-4187-a6fe-e5a895bc0a34)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/321668b5-3d22-46ad-911b-07e911276c74)" width="50%" height="50%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d0fe2765-e843-4187-a6fe-e5a895bc0a34)" width="50%" height="50%"> <br>
+
+
+How many node?
+
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/84ab9f80-d0fb-4b25-b9b3-c64773f8793d)" width="50%" height="50%"> <br>
+What is image?
+
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/608ae0f3-3741-4a53-bf2e-6b53b5924327)" width="50%" height="50%"> <br>
+
+
+
+
+
+
+
+
+namesapce 변경
+
 
     kubectl config set-context --current --namespace=<insert-namespace-name-here>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/039a64d4-265c-47d8-b43e-1ddc67c923a2)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/039a64d4-265c-47d8-b43e-1ddc67c923a2)" width="50%" height="50%"> <br>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b3b3fa31-a2e4-4ec2-a338-1e8839e0ffb8)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b3b3fa31-a2e4-4ec2-a338-1e8839e0ffb8)" width="50%" height="50%"> <br>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fa2bf08f-7913-4bd1-b480-be6000351edf)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fa2bf08f-7913-4bd1-b480-be6000351edf)" width="50%" height="50%"> <br>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b4b94191-26ee-4c1e-b324-554901cb7225)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b4b94191-26ee-4c1e-b324-554901cb7225)" width="50%" height="50%"> <br>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f1a40c4a-9b6b-4154-a16a-e4e9853df6c7)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f1a40c4a-9b6b-4154-a16a-e4e9853df6c7)" width="50%" height="50%"> <br>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/209ac716-5b80-4dea-a191-0fcc422f425d)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/209ac716-5b80-4dea-a191-0fcc422f425d)" width="50%" height="50%"> <br>
 
 
-apiVersion: app/v1
-kind: DaemonSet
-metadata:
-  name: elasticsearch
-  namespace: kube-system
-spec:
-  selector:
-    matchLabels:
-      app: elasticsearch
-  templete:
+DaemonSet 만들기
+
+    kubectl create deployment elasticsearch -n kube-system --image=registry.k8s.io/fluentd-elasticsearch:1.20 --dry-run=client -o yaml > fluentd.yaml
+
+
+    apiVersion: apps/v1
+    kind: DaemonSet
     metadata:
       labels:
         app: elasticsearch
+      name: elasticsearch
+      namespace: kube-system
     spec:
-      containers:
-        - name: fluentd-elasticsearch
-          image: registry.k8s.io/fluentd-elasticsearch:1.20
+      selector:
+        matchLabels:
+          app: elasticsearch
+      template:
+        metadata:
+          labels:
+            app: elasticsearch
+        spec:
+          containers:
+          - image: registry.k8s.io/fluentd-elasticsearch:1.20
+            name: fluentd-elasticsearch
 
 
-
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c51d56bc-abca-4fbb-a0e2-fa2dae276771)" width="50%" height="50%"> <br>
 
 
 

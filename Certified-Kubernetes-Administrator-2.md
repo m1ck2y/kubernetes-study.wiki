@@ -312,7 +312,7 @@ Controlplane Taints
     kubectl label node node01 color=blue
 
 
-_deployment 만들기 _
+deployment 만들기
 
     kubectl create deployment blue --image=nginx --replicas=3 --dry-run=client -o yaml
 
@@ -344,6 +344,13 @@ _deployment 만들기 _
 
 
 _Set Affinity_
+
+명령적 방식
+
+    kubectl edit deployment blue
+
+선언적 방식  
+참고 : https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity/
 
     apiVersion: apps/v1
     kind: Deployment
@@ -409,13 +416,30 @@ _Set Affinity_
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5972ca6e-c431-46dc-8137-8fb3700efd41)" width="45%" height="45%"><br>
 
-
-
-
-
-
-
 ---
+
+### Taints and Tolerations vs Node Affinity
+
+
+
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/28813444-64de-4ebc-8ab2-e7d4a3b05a41)" width="30%" height="30%"><br>  
+* 반드시 레드가 레드 노드에 간다는 보장은 없다  
+<br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fa2d7221-b911-4e73-8630-244a6b808cdc)" width="30%" height="30%"> <br> 
+* 다른 포드가 올 가능성이 있다  
+
+<br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9a175fed-1767-4f97-b548-3d721e33f5bd)" width="45%" height="45%"> <br> 
+
+
+
+
+
+
+
+
 
 
 

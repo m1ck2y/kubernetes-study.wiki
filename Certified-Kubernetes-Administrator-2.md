@@ -287,17 +287,19 @@ Controlplane Taints
   preferred**DuringScheduling**Ignored**DurigExecution**
 
 
-  required : 지정된 선호도 규칙과 함께 포드를 노드에 놓도록 지시 => 포드를 못 찾으면 스케줄링 안
-  preffered : 일치하는 노드가 없을 경우, 모든 가능한 노드에 배치 
+     * required : 지정된 선호도 규칙과 함께 포드를 노드에 놓도록 지시 => 포드를 못 찾으면 스케줄링 안함
 
-  DuringExecution : 스케줄이 정해지면 영향을 미치지 않는
+     * preffered : 일치하는 노드가 없을 경우, 모든 가능한 노드에 배치 
+
+     * DuringExecution : 스케줄이 정해지면 조건이 바뀌어도 영향을 미치지 않도록 함
 
 
-* Planed
+* Planed : 스케줄링 하는 동안 만족하면 좋은, 실행 중에 노드 조건 변경을 감지해서 조건을 만족하는 다른 노드로 옮
 
   required**DuringScheduling**Required**DuringExecution**
    
-
+<!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/8971271d-3684-4259-bacb-99877ed1aae6)-->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8971271d-3684-4259-bacb-99877ed1aae6)" width="35%" height="35%">
 
 
 

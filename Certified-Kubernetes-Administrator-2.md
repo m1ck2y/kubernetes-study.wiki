@@ -485,35 +485,30 @@ _Set Affinity_
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1dd81d2b-967b-4294-95ca-d4b3af7b9a25)" width="45%" height="45%"> <br>
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6196fde3-3967-4281-8d84-d99f0261c62e)" width="30%" height="30%"> <br>
 
-    kubectl edit pod 수정 ==> /tmp/kubectl-edit-2005000544.yaml ==> 기존 pod 삭제 후 재시작  
+    kubectl edit pod 수정 ==> /tmp/kubectl-edit-2005000544.yaml ==> --force -f 또는 기존 pod 삭제 후 apply
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ba8490d5-035d-4d56-8c5c-a9a646267edc)" width="30%" height="30%"> <br>
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/2a43f1a5-bca2-49ba-9fd9-86bc4e12d99f)" width="45%" height="45%"> <br>
 
-
-
-
-
-
-
-
-
-
 ---
 
+## Daemon Sets
+* 노드마다 존재 , 실행  
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8946b0b7-4b02-4eea-b51b-0ac5b13bd247)" width="45%" height="45%"> <br>
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5181780b-1eb3-4b0c-af78-acdf0d08b0ef)" width="45%" height="45%"> <br>
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b9397c9e-4d54-45bf-822c-88450a8c3178)" width="45%" height="45%"> <br>
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d92babef-52f4-4d1a-abf9-471f5d949651)" width="45%" height="45%"> <br>
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6c7d2c27-2c52-4a13-808c-7de97639e9b0)" width="45%" height="45%"> <br>
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5b7cfde6-beac-498d-ac59-444d84138300)" width="45%" height="45%"> <br>
 
-
-
-
-
-
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d170eb8e-e383-49d5-86fc-81a3bf952f8a)" width="45%" height="45%"> <br>
 
 
 

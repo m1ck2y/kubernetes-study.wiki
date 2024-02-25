@@ -312,14 +312,13 @@ Controlplane Taints
     kubectl label node node01 color=blue
 
 
-deployment 만들기 
+_deployment 만들기 _
 
     kubectl create deployment blue --image=nginx --replicas=3 --dry-run=client -o yaml
 
     apiVersion: apps/v1
     kind: Deployment
     metadata:
-      creationTimestamp: null
       labels:
         app: blue
       name: blue
@@ -328,79 +327,56 @@ deployment 만들기
       selector:
         matchLabels:
           app: blue
-      strategy: {}
       template:
         metadata:
-          creationTimestamp: null
           labels:
             app: blue
         spec:
           containers:
           - image: nginx
             name: nginx
-            resources: {}
-    status: {}
 
-Set Affinity
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1a143dd0-75bd-4cf5-9957-d9a64448c9a7)" width="40%" height="40%"><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d7a90539-ad2a-4afa-9a02-1842e4541182)" width="40%" height="40%"><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/61f2e231-6fc0-40c0-9bdc-cb2ed840b83b)" width="40%" height="40%"><br>
 
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  labels:
-    app: blue
-  name: blue
-spec:
-  replicas: 3
-  selector:
-    matchLabels:
-      app: blue
-  template:
+
+
+
+
+_Set Affinity_
+
+    apiVersion: apps/v1
+    kind: Deployment
     metadata:
       labels:
         app: blue
+      name: blue
     spec:
-      containers:
-      - image: nginx
-        name: nginx
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-            - matchExpressions:
-              - key: color
-                operator: In
-                values:
-                - blue
+      replicas: 3
+      selector:
+        matchLabels:
+          app: blue
+      template:
+        metadata:
+          labels:
+            app: blue
+        spec:
+          containers:
+          - image: nginx
+            name: nginx
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: color
+                    operator: In
+                    values:
+                    - blue
+
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/b43d74d7-87c2-4400-8873-49a3b7f97fc7)
 
 
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  labels:
-    app: blue
-  name: blue
-spec:
-  replicas: 3
-  selector:
-    matchLabels:
-      app: blue
-  template:
-    metadata:
-      labels:
-        app: blue
-    spec:
-      containers:
-      - image: nginx
-        name: nginx
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-            - matchExpressions:
-              - key: color
-                operator: In
-                values:
-                - blue
 
 
 

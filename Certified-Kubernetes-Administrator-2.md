@@ -378,10 +378,36 @@ _Set Affinity_
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b43d74d7-87c2-4400-8873-49a3b7f97fc7)" width="45%" height="45%"><br>
 
 
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      labels:
+        app: red
+      name: red
+    spec:
+      replicas: 3
+      selector:
+        matchLabels:
+          app: red
+      template:
+        metadata:
+          labels:
+            app: red
+        spec:
+          containers:
+          - image: nginx
+            name: nginx
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: color
+                    operator: Exists
 
 
 
-
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5972ca6e-c431-46dc-8137-8fb3700efd41)" width="45%" height="45%"><br>
 
 
 

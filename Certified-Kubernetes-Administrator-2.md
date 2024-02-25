@@ -513,7 +513,11 @@ _Set Affinity_
 
 ---
 모의 테스트
-* ns 에서 데몬셋 찾기
+* namespace 에서 데몬셋 찾기
+
+   kubectl get daemonsets -A
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/321668b5-3d22-46ad-911b-07e911276c74)" width="45%" height="45%"> <br>
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d0fe2765-e843-4187-a6fe-e5a895bc0a34)" width="45%" height="45%"> <br>
 

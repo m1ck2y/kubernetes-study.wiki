@@ -273,6 +273,14 @@ Controlplane Taints
 ### Node Affinity
 * 포드가 특정 노드에 호스트 될 수 있도록 한다
 
+<!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/fb1b3e8e-d9b5-45ce-a34e-10716124e04c)--><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fb1b3e8e-d9b5-45ce-a34e-10716124e04c)" width="25%" height="25%">
+<!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/779a4572-f3fb-43e5-ac82-43897b15fcbe)--><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/779a4572-f3fb-43e5-ac82-43897b15fcbe)" width="25%" height="25%"><br>
+<!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/842a5227-f0d6-4072-aeaf-4125b5359420)--><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/842a5227-f0d6-4072-aeaf-4125b5359420)" width="25%" height="25%">
+<!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/59a8ee6f-7abf-44f1-af22-021adc9ae7b7)--><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/59a8ee6f-7abf-44f1-af22-021adc9ae7b7)" width="25%" height="25%">
+
+
+
+
 
 
 

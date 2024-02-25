@@ -301,6 +301,121 @@ Controlplane Taints
 <!--[image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/8971271d-3684-4259-bacb-99877ed1aae6)-->
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8971271d-3684-4259-bacb-99877ed1aae6)" width="35%" height="35%">
 
+---
+모의 테스트
+* node label 확인
+
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/790d00b7-613b-45c6-81a7-9d8b823dee33)
+
+    Usage:
+    kubectl label [--overwrite] (-f FILENAME | TYPE NAME) KEY_1=VAL_1 ... KEY_N=VAL_N [--resource-version=version][options]
+    kubectl label node node01 color=blue
+
+
+deployment 만들기 
+
+    kubectl create deployment blue --image=nginx --replicas=3 --dry-run=client -o yaml
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: blue
+      name: blue
+    spec:
+      replicas: 3
+      selector:
+        matchLabels:
+          app: blue
+      strategy: {}
+      template:
+        metadata:
+          creationTimestamp: null
+          labels:
+            app: blue
+        spec:
+          containers:
+          - image: nginx
+            name: nginx
+            resources: {}
+    status: {}
+
+Set Affinity
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: blue
+  name: blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: blue
+  template:
+    metadata:
+      labels:
+        app: blue
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: color
+                operator: In
+                values:
+                - blue
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: blue
+  name: blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: blue
+  template:
+    metadata:
+      labels:
+        app: blue
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: color
+                operator: In
+                values:
+                - blue
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
 
 
 

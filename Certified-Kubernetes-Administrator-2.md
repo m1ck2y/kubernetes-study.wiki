@@ -270,7 +270,7 @@ Controlplane Taints
 
 * 사이즈에 대해 중간, 스몰 크기등 복잡한 경우는 nodeSelector 로 해결할 수 없다
 
-### Node Affinity
+## Node Affinity
 * 포드가 특정 노드에 호스트 될 수 있도록 한다
 
 <!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/fb1b3e8e-d9b5-45ce-a34e-10716124e04c)--><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fb1b3e8e-d9b5-45ce-a34e-10716124e04c)" width="25%" height="25%">
@@ -278,7 +278,25 @@ Controlplane Taints
 <!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/842a5227-f0d6-4072-aeaf-4125b5359420)--><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/842a5227-f0d6-4072-aeaf-4125b5359420)" width="25%" height="25%">
 <!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/59a8ee6f-7abf-44f1-af22-021adc9ae7b7)--><img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/59a8ee6f-7abf-44f1-af22-021adc9ae7b7)" width="25%" height="25%">
 
+### Node Affinity Type
 
+* Availabe
+
+  required**DuringScheduling**Ignored**DuringExecution**
+
+  preferred**DuringScheduling**Ignored**DurigExecution**
+
+
+  required : 지정된 선호도 규칙과 함께 포드를 노드에 놓도록 지시 => 포드를 못 찾으면 스케줄링 안
+  preffered : 일치하는 노드가 없을 경우, 모든 가능한 노드에 배치 
+
+  DuringExecution : 스케줄이 정해지면 영향을 미치지 않는
+
+
+* Planed
+
+  required**DuringScheduling**Required**DuringExecution**
+   
 
 
 

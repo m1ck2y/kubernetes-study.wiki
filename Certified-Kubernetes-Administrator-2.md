@@ -263,6 +263,25 @@ Controlplane Taints
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4315e026-849c-43d6-aab9-c93064c9ac7b)" width="40%" height="40%"> <br>
 
 
+### Label Nodes
+
+    kubectl label nodes <node-name> <label-key>=<label-value>
+    kubectl label nodes node-1 size-Large
+
+* 사이즈에 대해 중간, 스몰 크기등 복잡한 경우는 nodeSelector 로 해결할 수 없다
+
+### Node Affinity
+* 포드가 특정 노드에 호스트 될 수 있도록 한다
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -255,6 +255,32 @@ Controlplane Taints
 ---
 
 
+## Node Selectors
+- 포드의 한계 정의
+ - nodeSelector : 가장 쉬운 방법
+   * 포드를 만들기 전에 노드에 먼저 라벨을 설
+<!-- [image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/4315e026-849c-43d6-aab9-c93064c9ac7b) -->
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4315e026-849c-43d6-aab9-c93064c9ac7b)" width="40%" height="40%"> <br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

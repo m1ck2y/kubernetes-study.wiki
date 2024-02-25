@@ -443,6 +443,27 @@ _Set Affinity_
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/da56ff73-9b76-451e-91e7-a223d860132b)" width="45%" height="45%"> <br>
 
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c9fc10fe-78a2-474c-816f-454c0f2d25d3)" width="45%" height="45%"> <br>
+
+### Resource 용량 표현
+* CPU : 1, 0.1(100m) , 1m 이하는 안됨
+* Memory : 256Mb(mebibyte), 268435456, 268M
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/0d373f9b-3176-4f9f-be3d-9e034565d81c)" width="25%" height="25%"> <br>
+
+### Resource Limits
+
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/835823e9-736f-485c-a816-0afa194fa63f)" width="45%" height="45%"> <br>
+
+
+
+
+
+
+
+
+
 
 
 

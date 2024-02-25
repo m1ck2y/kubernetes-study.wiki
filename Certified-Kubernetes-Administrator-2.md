@@ -456,6 +456,24 @@ _Set Affinity_
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/835823e9-736f-485c-a816-0afa194fa63f)" width="45%" height="45%"> <br>
 
+* Exceed Limits
+  * 포드가 지정된 한도 이상의 자원을 초과하면?
+    * CPU 는 넘지 않도록 조정함
+    * Memory 는 그렇지 않음, OOM (Out of Memory) 발생함
+
+* Default Behavior
+  * 쿠버네티스는 기본적으로 제한 설정이 없음 
+ 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/a3c5e62e-8bb4-49ae-911c-c8881424ce2d)" width="45%" height="45%"> <br>
+   
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/36a35d37-49e2-42f3-8b52-783f0184d462)" width="45%" height="45%"> <br>
+
+
+* limit 설정 확인 방법
+
+
+
+
 
 
 

@@ -434,6 +434,16 @@ _Set Affinity_
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9a175fed-1767-4f97-b548-3d721e33f5bd)" width="45%" height="45%"> <br> 
 
 
+## Resource Requirement and Limits
+* 스케줄러가 항상 체크하여 포드가 갈 노드를 결정한다
+
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/feef47ba-1032-4ab7-b802-74aa82e27b99)" width="45%" height="45%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/da56ff73-9b76-451e-91e7-a223d860132b)" width="45%" height="45%"> <br>
+
+
+
 
 
 

@@ -511,6 +511,52 @@ _Set Affinity_
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d170eb8e-e383-49d5-86fc-81a3bf952f8a)" width="45%" height="45%"> <br>
 
 
+---
+모의 테스트
+* ns 에서 데몬셋 찾기
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d0fe2765-e843-4187-a6fe-e5a895bc0a34)" width="45%" height="45%"> <br>
+
+    kubectl config set-context --current --namespace=<insert-namespace-name-here>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/039a64d4-265c-47d8-b43e-1ddc67c923a2)" width="45%" height="45%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b3b3fa31-a2e4-4ec2-a338-1e8839e0ffb8)" width="45%" height="45%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fa2bf08f-7913-4bd1-b480-be6000351edf)" width="45%" height="45%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b4b94191-26ee-4c1e-b324-554901cb7225)" width="45%" height="45%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f1a40c4a-9b6b-4154-a16a-e4e9853df6c7)" width="45%" height="45%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/209ac716-5b80-4dea-a191-0fcc422f425d)" width="45%" height="45%"> <br>
+
+
+apiVersion: app/v1
+kind: DaemonSet
+metadata:
+  name: elasticsearch
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: elasticsearch
+  templete:
+    metadata:
+      labels:
+        app: elasticsearch
+    spec:
+      containers:
+        - name: fluentd-elasticsearch
+          image: registry.k8s.io/fluentd-elasticsearch:1.20
+
+
+
+
+
+
+
+---
 
 
 

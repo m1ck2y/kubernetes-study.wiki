@@ -469,8 +469,38 @@ _Set Affinity_
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/36a35d37-49e2-42f3-8b52-783f0184d462)" width="45%" height="45%"> <br>
 
 
-* limit 설정 확인 방법
+* limit 설정 방법
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/684e2a4a-d09b-412b-b199-a8ac0e15c287)" width="45%" height="45%"> <br>
+
+### Resource Quotas
+* namespace 레벨
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/2c57785f-9adb-47ac-9878-7f8c13b11b68)" width="45%" height="45%"> <br>
+
+---
+모의테스트  
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c6d63ef1-c0be-4ba1-80b9-67ef28f11251)" width="30%" height="30%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/1dd81d2b-967b-4294-95ca-d4b3af7b9a25)" width="45%" height="45%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6196fde3-3967-4281-8d84-d99f0261c62e)" width="30%" height="30%"> <br>
+
+    kubectl edit pod 수정 ==> /tmp/kubectl-edit-2005000544.yaml ==> 기존 pod 삭제 후 재시작  
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ba8490d5-035d-4d56-8c5c-a9a646267edc)" width="30%" height="30%"> <br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/2a43f1a5-bca2-49ba-9fd9-86bc4e12d99f)" width="45%" height="45%"> <br>
+
+
+
+
+
+
+
+
+
+
+---
 
 
 

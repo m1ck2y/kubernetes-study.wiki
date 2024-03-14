@@ -600,85 +600,14 @@ DaemonSet 만들기
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4aa06aad-f3b2-45fd-8dc6-c6c01f82ac81)" width="50%" height="50%"> <br>
 
 
+* Use Case    
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/69b8fda9-42b9-4af5-b050-c53c27c58fcd)" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/0cea6ad6-cebe-4bc8-a43f-829a9decc432)" width="50%" height="50%"> <br>
+  * kubeadm 툴이 이렇게 설치함
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+*  Static Pods와  DaemonSets 차이    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8986debd-ec19-474d-ab4e-a37f413d1b92)" width="50%" height="50%"> <br>
 
 
 

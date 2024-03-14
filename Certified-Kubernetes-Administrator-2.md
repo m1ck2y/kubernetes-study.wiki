@@ -612,7 +612,7 @@ DaemonSet 만들기
 ---
 모의테스트
 
-* How many Static PODs
+* How many Static PODs : 이름으로 구분, yaml에서 소유자 정보 확인 
 ```
 kube-system    etcd-controlplane                      1/1     Running   0          2m27s
 kube-system    kube-apiserver-controlplane            1/1     Running   0          2m25s
@@ -626,6 +626,20 @@ kube-system    kube-apiserver-controlplane            1/1     Running   0       
 kube-system    kube-controller-manager-controlplane   1/1     Running   0          10m     192.13.141.6   controlplane
 kube-system    kube-scheduler-controlplane            1/1     Running   0          10m     192.13.141.6   controlplane
 ```
+* yaml 파일에서 확인 방법 : 소유자 정보 확인 => kind: Node
+
+```
+kubectl get pod kube-apiservice-controlplane -n kube-system -o yaml
+```
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/42143f72-e2c0-4636-8787-0c6d77d89b21)<br>
+
+
+* Static pod 디렉토리 경로 확인
+  * kubelet config    
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/65db34b1-8c13-41ad-92f6-d2b0d71733c0)<br>
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/a0df96aa-dfa7-4b31-a344-02b7d2738af2)
+
+
 ```
 controlplane /etc/kubernetes/manifests ➜  ls
 etcd.yaml  kube-apiserver.yaml  kube-controller-manager.yaml  kube-scheduler.yaml
@@ -651,8 +665,13 @@ spec:
       command: ["sleep 1000"]
 ```
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3c0396f0-e172-4840-9013-1d1b0fbcb7f2)" width="60%" height="60%"> <br>
 
-
+* Static Pod 위치 찾기
+```
+cat /var/lib/kubelet/config.yaml
+```
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c4203afe-a244-4989-a169-8c593b2661e1)
 
 
 

@@ -609,6 +609,69 @@ DaemonSet 만들기
 *  Static Pods와  DaemonSets 차이    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8986debd-ec19-474d-ab4e-a37f413d1b92)" width="50%" height="50%"> <br>
 
+---
+모의테스트
+
+* How many Static PODs
+```
+kube-system    etcd-controlplane                      1/1     Running   0          2m27s
+kube-system    kube-apiserver-controlplane            1/1     Running   0          2m25s
+kube-system    kube-controller-manager-controlplane   1/1     Running   0          2m28s
+kube-system    kube-scheduler-controlplane            1/1     Running   0          2m29s
+```
+
+```
+kube-system    etcd-controlplane                      1/1     Running   0          10m     192.13.141.6   controlplane
+kube-system    kube-apiserver-controlplane            1/1     Running   0          10m     192.13.141.6   controlplane
+kube-system    kube-controller-manager-controlplane   1/1     Running   0          10m     192.13.141.6   controlplane
+kube-system    kube-scheduler-controlplane            1/1     Running   0          10m     192.13.141.6   controlplane
+```
+```
+controlplane /etc/kubernetes/manifests ➜  ls
+etcd.yaml  kube-apiserver.yaml  kube-controller-manager.yaml  kube-scheduler.yaml
+```
+```
+kube-apiserver:
+    Container ID:  containerd://6675c0fedff87188f52998152c457683a135ed8ec5008d37f4ad04469487b9b4
+    Image:         registry.k8s.io/kube-apiserver:v1.29.0
+    Image ID:      registry.k8s.io/kube-apiserver@sha256:921d9d4cda40bd481283375d39d12b24f51281682ae41f6da47f69cb072643bc
+```
+
+```
+static-busybox.yaml
+    
+apiVersion: v1
+kind: Pod
+metadata:
+  name: static-busybox
+spec:
+  containers:
+    - image: busybox
+      name: busybox
+      command: ["sleep 1000"]
+```
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -630,48 +630,111 @@ kube-system    kube-scheduler-controlplane            1/1     Running   0       
 
 ```
 kubectl get pod kube-apiservice-controlplane -n kube-system -o yaml
+
+ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: controlplane
+
+controlplane ~ ✖ kubectl get pod kube-flannel-ds-fwsb8 -n kube-flannel -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2024-03-14T10:11:18Z"
+  generateName: kube-flannel-ds-
+  labels:
+    app: flannel
+    controller-revision-hash: c46b99f7f
+    k8s-app: flannel
+    pod-template-generation: "1"
+    tier: node
+  name: kube-flannel-ds-fwsb8
+  namespace: kube-flannel
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: DaemonSet
+    name: kube-flannel-ds
 ```
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/42143f72-e2c0-4636-8787-0c6d77d89b21)<br>
 
 
 * Static pod 디렉토리 경로 확인
   * kubelet config    
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/65db34b1-8c13-41ad-92f6-d2b0d71733c0)<br>
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/a0df96aa-dfa7-4b31-a344-02b7d2738af2)
-
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/4f5baf49-2d47-4e7b-a0a1-9e3e2c9998db)<br>
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/fa577f68-0b23-474e-8fb3-490adda957e6)<br>
 
 ```
 controlplane /etc/kubernetes/manifests ➜  ls
 etcd.yaml  kube-apiserver.yaml  kube-controller-manager.yaml  kube-scheduler.yaml
 ```
 ```
+kubectl describe pod kube-apiserver-controlplane  -n kube-system
+.
+.
+.
 kube-apiserver:
     Container ID:  containerd://6675c0fedff87188f52998152c457683a135ed8ec5008d37f4ad04469487b9b4
     Image:         registry.k8s.io/kube-apiserver:v1.29.0
     Image ID:      registry.k8s.io/kube-apiserver@sha256:921d9d4cda40bd481283375d39d12b24f51281682ae41f6da47f69cb072643bc
 ```
+* cat kube-apiserver.yaml    
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/8aed8dc1-6573-4a60-986c-d09554b237fd)
+
+
+
 
 ```
-static-busybox.yaml
+Usage:
+  kubectl run NAME --image=image [--env="key=value"] [--port=port] [--dry-run=server|client]
+[--overrides=inline-json] [--command] -- [COMMAND] [args...] [options]
+
+kubectl run static-busybox --image=busybox --dry-run=client -o=yaml --command -- sleep 1000 > static-busybox.yaml 
+
+
+cat static-busybox.yaml
     
 apiVersion: v1
 kind: Pod
 metadata:
+  creationTimestamp: null
+  labels:
+    run: static-busybox
   name: static-busybox
 spec:
   containers:
-    - image: busybox
-      name: busybox
-      command: ["sleep 1000"]
-```
+  - command:
+    - sleep
+    - "1000"
+    image: busybox
+    name: static-busybox
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3c0396f0-e172-4840-9013-1d1b0fbcb7f2)" width="60%" height="60%"> <br>
+
+cp static-busybox.yaml /etc/kubernetes/manifests/
+```
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3ad0d1e5-9893-42d7-8611-ba68733364ef)" width="60%" height="60%"> <br>
+
+```
+vi /etc/kubernetes/manifests/static-busybox.yaml
+```
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/47ea8021-849b-4745-a886-861b2ba6df09)" width="60%" height="60%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/679cdf36-3bcd-4b98-abc8-4666ef42a170)" width="60%" height="60%"> <br>
+
+
+
 
 * Static Pod 위치 찾기
 ```
 cat /var/lib/kubelet/config.yaml
 ```
-![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c4203afe-a244-4989-a169-8c593b2661e1)
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c4203afe-a244-4989-a169-8c593b2661e1)" width="60%" height="60%"> <br>
 
 
 

@@ -723,18 +723,27 @@ cp static-busybox.yaml /etc/kubernetes/manifests/
 ```
 vi /etc/kubernetes/manifests/static-busybox.yaml
 ```
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/47ea8021-849b-4745-a886-861b2ba6df09)" width="60%" height="60%"> <br>
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/679cdf36-3bcd-4b98-abc8-4666ef42a170)" width="60%" height="60%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/47ea8021-849b-4745-a886-861b2ba6df09)" width="70%" height="70%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/679cdf36-3bcd-4b98-abc8-4666ef42a170)" width="70%" height="70%"> <br>
 
 
 
 
 * Static Pod 위치 찾기
 ```
+default        static-greenbox-node01                 1/1     Running   0          48s     10.244.1.2      node01     
+
 cat /var/lib/kubelet/config.yaml
 ```
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/75fb6c22-6826-4d1e-a211-a241ad522c07)
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c4203afe-a244-4989-a169-8c593b2661e1)" width="60%" height="60%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c4203afe-a244-4989-a169-8c593b2661e1)" width="30%" height="30%"> <br>
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/91be21b7-fa50-47fd-aef7-44be0055e582)
+
+```
+node01 /etc/just-to-mess-with-you ➜  rm greenbox.yaml 
+```
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c95f506f-7b79-4cb6-8fc4-d7ce57a2bf5a)
 
 
 

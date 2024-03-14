@@ -596,6 +596,8 @@ DaemonSet 만들기
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1f152a76-5330-410c-b6a5-a0c046f88bbb)
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c9430433-ec15-497d-ace7-1a346d2decae)" width="50%" height="50%"> <br>
 
+* kubeconfig 파일을 지정 할 수도 있음    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4aa06aad-f3b2-45fd-8dc6-c6c01f82ac81)" width="50%" height="50%"> <br>
 
 
 

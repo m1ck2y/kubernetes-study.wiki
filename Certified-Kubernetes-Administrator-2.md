@@ -585,9 +585,6 @@ DaemonSet 만들기
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c51d56bc-abca-4fbb-a0e2-fa2dae276771)" width="50%" height="50%"> <br>
 
-
-
-
 ---
 
 

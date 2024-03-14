@@ -588,6 +588,14 @@ DaemonSet 만들기
 ---
 
 
+## Static PODS
+
+* kubelet을 설정하면 포드에 관한 정보를 저장하는 디렉토리에 포드 정의 파일 읽어 들임
+  * kubelet 은 주기적으로 이 디렉토리에 파일을 확인하고 읽어 호스트에 Pod를 만듬   
+
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/1f152a76-5330-410c-b6a5-a0c046f88bbb)
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c9430433-ec15-497d-ace7-1a346d2decae)" width="50%" height="50%"> <br>
+
 
 
 

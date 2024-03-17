@@ -1014,7 +1014,7 @@ controlplane ~ ➜  kubectl describe pod kube-scheduler-controlplane -n kube-sys
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4eea4150-af30-4730-b11a-1f8f9dbc88f1)" width="60%" height="60%"> <br>
 <br>
 
-* scheduler 이용하여 파드 만들
+* scheduler 이용하여 파드 만들기 
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/afd2c43b-0cc4-4eee-aa19-6788083afc80)" width="60%" height="60%"> <br>
 

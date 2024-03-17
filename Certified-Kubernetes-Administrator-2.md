@@ -757,7 +757,21 @@ node01 /etc/just-to-mess-with-you ➜  rm greenbox.yaml
 * 파드를 이용한 스케줄러 배포 
 
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8d31ea60-b4fc-42dc-a2bd-3eef7b0bfaf3)" width="60%" height="60%"> <br>
+<br>
+>https://kubernetes.io/ko/docs/tasks/extend-kubernetes/configure-multiple-schedulers/
+<br>
+
+* 사용   
  
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/749f64b2-3a58-447a-92ac-018d4cf708de)" width="60%" height="60%"> <br>
+<br>
+
+* 이벤트 / 로그 확인    
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d7416c06-49e8-46b0-ae09-e7c15e42f48b)" width="60%" height="60%"> <br>
+<br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/a152f638-d09c-46f3-846c-e25676307877)" width="60%" height="60%"> <br>
+<br>
 
 
 

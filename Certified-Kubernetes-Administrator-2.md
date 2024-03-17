@@ -660,6 +660,9 @@ metadata:
 ```
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/42143f72-e2c0-4636-8787-0c6d77d89b21)<br>
 
+---
+
+
 
 * Static pod 디렉토리 경로 확인
   * kubelet config    
@@ -744,7 +747,7 @@ cat /var/lib/kubelet/config.yaml
 node01 /etc/just-to-mess-with-you ➜  rm greenbox.yaml 
 ```
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c95f506f-7b79-4cb6-8fc4-d7ce57a2bf5a)
----
+
 
 ## Multiple Schedulers
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d807517c-238a-4a87-b6a5-f8fe3462134d)" width="60%" height="60%"> <br>
@@ -772,6 +775,228 @@ node01 /etc/just-to-mess-with-you ➜  rm greenbox.yaml
 <br>
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/a152f638-d09c-46f3-846c-e25676307877)" width="60%" height="60%"> <br>
 <br>
+
+---
+모의 테스트
+
+```
+controlplane ~ ➜  kubectl get pod -A -o wide
+NAMESPACE      NAME                                   READY   STATUS    RESTARTS   AGE     IP             NODE           NOMINATED NODE   READINESS GATES
+kube-flannel   kube-flannel-ds-kfpqx                  1/1     Running   0          5m55s   192.13.138.9   controlplane   <none>           <none>
+kube-system    coredns-69f9c977-z4rpl                 1/1     Running   0          5m54s   10.244.0.3     controlplane   <none>           <none>
+kube-system    coredns-69f9c977-zsw26                 1/1     Running   0          5m54s   10.244.0.2     controlplane   <none>           <none>
+kube-system    etcd-controlplane                      1/1     Running   0          6m6s    192.13.138.9   controlplane   <none>           <none>
+kube-system    kube-apiserver-controlplane            1/1     Running   0          6m6s    192.13.138.9   controlplane   <none>           <none>
+kube-system    kube-controller-manager-controlplane   1/1     Running   0          6m6s    192.13.138.9   controlplane   <none>           <none>
+kube-system    kube-proxy-582cf                       1/1     Running   0          5m55s   192.13.138.9   controlplane   <none>           <none>
+kube-system    kube-scheduler-controlplane            1/1     Running   0          6m6s    192.13.138.9   controlplane   <none>           <none>
+```
+
+```
+Containers:
+  kube-scheduler:
+    Container ID:  containerd://23dcb0358ba0f74665da47697ed5fc6df35971be2647be302f98400a26494b76
+    Image:         registry.k8s.io/kube-scheduler:v1.29.0
+    Image ID:      registry.k8s.io/kube-scheduler@sha256:5df310234e4f9463b15d166778d697830a51c0037ff28a1759daaad2d3cde991
+```
+
+```
+cat my-scheduler.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: my-scheduler
+  name: my-scheduler
+  namespace: kube-system
+spec:
+  serviceAccountName: my-scheduler
+  containers:
+  - command:
+    - /usr/local/bin/kube-scheduler
+    - --config=/etc/kubernetes/my-scheduler/my-scheduler-config.yaml
+    image: <use-correct-image>
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 10259
+        scheme: HTTPS
+      initialDelaySeconds: 15
+    name: kube-second-scheduler
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 10259
+        scheme: HTTPS
+    resources:
+      requests:
+        cpu: '0.1'
+    securityContext:
+      privileged: false
+    volumeMounts:
+      - name: config-volume
+        mountPath: /etc/kubernetes/my-scheduler
+  hostNetwork: false
+  hostPID: false
+  volumes:
+    - name: config-volume
+      configMap:
+        name: my-scheduler-config
+```
+
+```
+cat my-scheduler-config.yaml
+apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+profiles:
+  - schedulerName: my-scheduler
+leaderElection:
+  leaderElect: false
+```
+
+```
+cat my-scheduler-configmap.yaml 
+apiVersion: v1
+data:
+  my-scheduler-config.yaml: |
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    profiles:
+      - schedulerName: my-scheduler
+    leaderElection:
+      leaderElect: false
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: my-scheduler-config
+  namespace: kube-system
+```
+
+```
+ubectl get serviceaccount -n kube-system
+NAME                                   SECRETS   AGE
+attachdetach-controller                0         24m
+bootstrap-signer                       0         24m
+certificate-controller                 0         24m
+clusterrole-aggregation-controller     0         24m
+coredns                                0         24m
+cronjob-controller                     0         24m
+daemon-set-controller                  0         24m
+default                                0         24m
+deployment-controller                  0         24m
+disruption-controller                  0         24m
+endpoint-controller                    0         24m
+endpointslice-controller               0         24m
+endpointslicemirroring-controller      0         24m
+ephemeral-volume-controller            0         24m
+expand-controller                      0         24m
+generic-garbage-collector              0         24m
+horizontal-pod-autoscaler              0         24m
+job-controller                         0         24m
+kube-proxy                             0         24m
+legacy-service-account-token-cleaner   0         24m
+my-scheduler                           0         10m
+namespace-controller                   0         24m
+node-controller                        0         24m
+persistent-volume-binder               0         24m
+pod-garbage-collector                  0         24m
+pv-protection-controller               0         24m
+pvc-protection-controller              0         24m
+replicaset-controller                  0         24m
+replication-controller                 0         24m
+resourcequota-controller               0         24m
+root-ca-cert-publisher                 0         24m
+service-account-controller             0         24m
+service-controller                     0         24m
+statefulset-controller                 0         24m
+token-cleaner                          0         24m
+ttl-after-finished-controller          0         24m
+ttl-controller                         0         24m
+```
+```
+kubectl get clusterrolebinding
+NAME                                                     ROLE                                                                               AGE
+cluster-admin                                            ClusterRole/cluster-admin                                                          25m
+flannel                                                  ClusterRole/flannel                                                                25m
+kubeadm:cluster-admins                                   ClusterRole/cluster-admin                                                          25m
+kubeadm:get-nodes                                        ClusterRole/kubeadm:get-nodes                                                      25m
+kubeadm:kubelet-bootstrap                                ClusterRole/system:node-bootstrapper                                               25m
+kubeadm:node-autoapprove-bootstrap                       ClusterRole/system:certificates.k8s.io:certificatesigningrequests:nodeclient       25m
+kubeadm:node-autoapprove-certificate-rotation            ClusterRole/system:certificates.k8s.io:certificatesigningrequests:selfnodeclient   25m
+kubeadm:node-proxier                                     ClusterRole/system:node-proxier                                                    25m
+my-scheduler-as-kube-scheduler                           ClusterRole/system:kube-scheduler                                                  11m
+my-scheduler-as-volume-scheduler                         ClusterRole/system:volume-scheduler                                                11m
+system:basic-user                                        ClusterRole/system:basic-user                                                      25m
+system:controller:attachdetach-controller                ClusterRole/system:controller:attachdetach-controller                              25m
+system:controller:certificate-controller                 ClusterRole/system:controller:certificate-controller                               25m
+system:controller:clusterrole-aggregation-controller     ClusterRole/system:controller:clusterrole-aggregation-controller                   25m
+system:controller:cronjob-controller                     ClusterRole/system:controller:cronjob-controller                                   25m
+system:controller:daemon-set-controller                  ClusterRole/system:controller:daemon-set-controller                                25m
+system:controller:deployment-controller                  ClusterRole/system:controller:deployment-controller                                25m
+system:controller:disruption-controller                  ClusterRole/system:controller:disruption-controller                                25m
+system:controller:endpoint-controller                    ClusterRole/system:controller:endpoint-controller                                  25m
+system:controller:endpointslice-controller               ClusterRole/system:controller:endpointslice-controller                             25m
+system:controller:endpointslicemirroring-controller      ClusterRole/system:controller:endpointslicemirroring-controller                    25m
+system:controller:ephemeral-volume-controller            ClusterRole/system:controller:ephemeral-volume-controller                          25m
+system:controller:expand-controller                      ClusterRole/system:controller:expand-controller                                    25m
+system:controller:generic-garbage-collector              ClusterRole/system:controller:generic-garbage-collector                            25m
+system:controller:horizontal-pod-autoscaler              ClusterRole/system:controller:horizontal-pod-autoscaler                            25m
+system:controller:job-controller                         ClusterRole/system:controller:job-controller                                       25m
+system:controller:legacy-service-account-token-cleaner   ClusterRole/system:controller:legacy-service-account-token-cleaner                 25m
+system:controller:namespace-controller                   ClusterRole/system:controller:namespace-controller                                 25m
+system:controller:node-controller                        ClusterRole/system:controller:node-controller                                      25m
+system:controller:persistent-volume-binder               ClusterRole/system:controller:persistent-volume-binder                             25m
+system:controller:pod-garbage-collector                  ClusterRole/system:controller:pod-garbage-collector                                25m
+system:controller:pv-protection-controller               ClusterRole/system:controller:pv-protection-controller                             25m
+system:controller:pvc-protection-controller              ClusterRole/system:controller:pvc-protection-controller                            25m
+system:controller:replicaset-controller                  ClusterRole/system:controller:replicaset-controller                                25m
+system:controller:replication-controller                 ClusterRole/system:controller:replication-controller                               25m
+system:controller:resourcequota-controller               ClusterRole/system:controller:resourcequota-controller                             25m
+system:controller:root-ca-cert-publisher                 ClusterRole/system:controller:root-ca-cert-publisher                               25m
+system:controller:route-controller                       ClusterRole/system:controller:route-controller                                     25m
+system:controller:service-account-controller             ClusterRole/system:controller:service-account-controller                           25m
+system:controller:service-controller                     ClusterRole/system:controller:service-controller                                   25m
+system:controller:statefulset-controller                 ClusterRole/system:controller:statefulset-controller                               25m
+system:controller:ttl-after-finished-controller          ClusterRole/system:controller:ttl-after-finished-controller                        25m
+system:controller:ttl-controller                         ClusterRole/system:controller:ttl-controller                                       25m
+system:coredns                                           ClusterRole/system:coredns                                                         25m
+system:discovery                                         ClusterRole/system:discovery                                                       25m
+system:kube-controller-manager                           ClusterRole/system:kube-controller-manager                                         25m
+system:kube-dns                                          ClusterRole/system:kube-dns                                                        25m
+system:kube-scheduler                                    ClusterRole/system:kube-scheduler                                                  25m
+system:monitoring                                        ClusterRole/system:monitoring                                                      25m
+system:node                                              ClusterRole/system:node                                                            25m
+system:node-proxier                                      ClusterRole/system:node-proxier                                                    25m
+system:public-info-viewer                                ClusterRole/system:public-info-viewer                                              25m
+system:service-account-issuer-discovery                  ClusterRole/system:service-account-issuer-discovery                                25m
+system:volume-scheduler                                  ClusterRole/system:volume-scheduler 
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
+
+
+
+
+
+
 
 
 

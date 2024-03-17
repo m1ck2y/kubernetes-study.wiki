@@ -793,6 +793,11 @@ kube-system    kube-scheduler-controlplane            1/1     Running   0       
 ```
 
 ```
+kubectl describe pod kube-scheduler-controlplane -n kube-system
+
+.
+.
+.
 Containers:
   kube-scheduler:
     Container ID:  containerd://23dcb0358ba0f74665da47697ed5fc6df35971be2647be302f98400a26494b76
@@ -873,7 +878,7 @@ metadata:
 ```
 
 ```
-ubectl get serviceaccount -n kube-system
+kubectl get serviceaccount -n kube-system
 NAME                                   SECRETS   AGE
 attachdetach-controller                0         24m
 bootstrap-signer                       0         24m
@@ -913,6 +918,9 @@ token-cleaner                          0         24m
 ttl-after-finished-controller          0         24m
 ttl-controller                         0         24m
 ```
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ab32306d-1acc-4266-8364-32aba217f6ee)" width="50%" height="50%"> <br>
+
 ```
 kubectl get clusterrolebinding
 NAME                                                     ROLE                                                                               AGE
@@ -972,19 +980,43 @@ system:service-account-issuer-discovery                  ClusterRole/system:serv
 system:volume-scheduler                                  ClusterRole/system:volume-scheduler 
 ```
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9ffd5f6d-e18c-46f8-80e8-d86e0518fbff)" width="60%" height="60%"> <br>
+<br>
+
+* configmap 만들기
+```
+controlplane ~ ➜  kubectl create configmap my-scheduler2-config --from-file=/root/my-scheduler-config.yaml  -n kube-system --dry-run=client -o yaml
+apiVersion: v1
+data:
+  my-scheduler-config.yaml: |
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    profiles:
+      - schedulerName: my-scheduler
+    leaderElection:
+      leaderElect: false
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: my-scheduler2-config
+  namespace: kube-system
+```
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5e21f246-5c1d-4407-a934-7bf18dbd73ac)" width="60%" height="60%"> <br>
 
 
+* default kubernetes scheduler 동일 이미지 적용 : registry.k8s.io/kube-scheduler:v1.29.0  
+```
+controlplane ~ ➜  kubectl describe pod kube-scheduler-controlplane -n kube-system | grep Image:
+    Image:         registry.k8s.io/kube-scheduler:v1.29.0
+```
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/7a9eac4c-77b8-4432-98f0-bb45d85e87b7)" width="60%" height="60%"> <br>   
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4eea4150-af30-4730-b11a-1f8f9dbc88f1)" width="60%" height="60%"> <br>
+<br>
 
+* scheduler 이용하여 파드 만들
 
-
-
-
-
-
-
-
-
-
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/afd2c43b-0cc4-4eee-aa19-6788083afc80)" width="60%" height="60%"> <br>
 
 ---
 

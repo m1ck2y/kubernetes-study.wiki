@@ -744,14 +744,25 @@ cat /var/lib/kubelet/config.yaml
 node01 /etc/just-to-mess-with-you ➜  rm greenbox.yaml 
 ```
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c95f506f-7b79-4cb6-8fc4-d7ce57a2bf5a)
-
-
-
-
-
-
-
 ---
+
+## Multiple Schedulers
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d807517c-238a-4a87-b6a5-f8fe3462134d)" width="60%" height="60%"> <br>
+
+* 이름이 달라야 한다     
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/7ad5d47f-c41a-42e1-be8e-832e43637b46)" width="60%" height="60%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ccf365ea-373c-48b6-ba22-45fabc06342f)" width="60%" height="60%"> <br>
+
+* 파드를 이용한 스케줄러 배포 
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8d31ea60-b4fc-42dc-a2bd-3eef7b0bfaf3)" width="60%" height="60%"> <br>
+ 
+
+
+
+
+
 
 
 

@@ -1016,10 +1016,31 @@ controlplane ~ ➜  kubectl describe pod kube-scheduler-controlplane -n kube-sys
 
 * scheduler 이용하여 파드 만들기 
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/afd2c43b-0cc4-4eee-aa19-6788083afc80)" width="40%" height="40%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/afd2c43b-0cc4-4eee-aa19-6788083afc80)" width="20%" height="20%"> <br>
 
 ---
 
+## Scheduler Profile
+* Scheduling Queue -> Filtering -> Scoring -> Binding    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/a7bc3020-6c1c-4251-88e6-be77cb4685d0)" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d08f6c61-0e4b-485b-8c1f-55cda33cbbfa)" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e7aae3fc-59c5-424c-9bec-401f14807c1c)" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8e3b2856-e66e-4272-aaad-37b7676d0900)" width="50%" height="50%"> <br>
+
+* Scheduling Plugins    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c88f7b42-0867-4b57-8bda-510f43700df8)" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/60afa82b-8792-40ed-99da-dcefa576f89e)" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ca11ab0c-db3c-4fbb-b81f-5a84edee6481)" width="50%" height="50%"> <br>
+
+* Extension Pints    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/36198d24-db30-44c2-99da-643f0340df97)" width="50%" height="50%"> <br>
+
+
+* Scheduler Profiles    
+  * 서로 다른 스케줄러 프로파일을 어떻게 다르게 구성할까요?    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f4f49cf6-6ab0-4968-a0c3-c5727ef78e96)" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d83a496f-444d-4608-94bc-5343091dddde)" width="50%" height="50%"> <br>
+ 
 
 
 

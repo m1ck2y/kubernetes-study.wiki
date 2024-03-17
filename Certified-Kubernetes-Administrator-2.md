@@ -1041,6 +1041,13 @@ controlplane ~ ➜  kubectl describe pod kube-scheduler-controlplane -n kube-sys
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/f4f49cf6-6ab0-4968-a0c3-c5727ef78e96)" width="50%" height="50%"> <br>
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d83a496f-444d-4608-94bc-5343091dddde)" width="50%" height="50%"> <br>
  
+## 참조
+
+> https://github.com/kubernetes/community/blob/master/contributors/devel/sig-scheduling/scheduling_code_hierarchy_overview.md
+> https://kubernetes.io/blog/2017/03/advanced-scheduling-in-kubernetes/
+> https://jvns.ca/blog/2017/07/27/how-does-the-kubernetes-scheduler-work/
+> https://stackoverflow.com/questions/28857993/how-does-kubernetes-scheduler-work
+
 
 
 

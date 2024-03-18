@@ -65,6 +65,19 @@ lion       1m           17Mi
 rabbit     107m         252Mi   
 ```
 ---
+## Application Logs
+### Logs - Docker    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/0d4f1213-45de-4182-9672-5a4cdb3d9c03" width="40%" height="40%"> <br>
+
+* 백그라운드 실행 후 로그 보기    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/cc3091ad-3e44-4529-9866-b6bddbe7498c" width="40%" height="40%"> <br>
+
+### Logs - Kubernetes
+* 파드로 실행 후 로그 보기    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9a69ca41-73b3-49ca-8909-33aeeac6f43f" width="60%" height="60%"> <br>
+
+* 멀티 컨테이너인 경우, 컨테이너 명칭을 지정해야 볼수 있다    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4cdac558-b395-4a5f-bd77-8d8ce6e12dd8" width="60%" height="60%"> <br>
 
 
 

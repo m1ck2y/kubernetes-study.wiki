@@ -107,8 +107,38 @@ controlplane ~ ➜  kubectl logs webapp-1 | grep USER5
 [2024-03-18 13:12:20,012] WARNING in event-simulator: USER5 Failed to Login as the account is locked due to MANY FAILED ATTEMPTS.
 [2024-03-18 13:12:25,015] WARNING in event-simulator: USER5 Failed to Login as the account is locked due to MANY FAILED ATTEMPTS.
 [2024-03-18 13:12:30,021] WARNING in event-simulator: USER5 Failed to Login as the account is locked due to MANY FAILED ATTEMPTS.
+```
+* 컨테이너 2개     
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6b4308d4-4f76-45f4-b33e-80917c44e171" width="60%" height="60%"> <br>
 
 ```
+ simple-webapp:
+    Container ID:   containerd://cafad4506cffb31e2957cfa59ad4618c839d6e3381278e557acaf881fc86e0c1
+    Image:          kodekloud/event-simulator
+    Image ID:       docker.io/kodekloud/event-simulator@sha256:1e3e9c72136bbc76c96dd98f29c04f298c3ae241c7d44e2bf70bcc209b030bf9
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Mon, 18 Mar 2024 13:31:09 +0000
+    Ready:          True
+    Restart Count:  0
+    Environment:
+      OVERRIDE_USER:  USER30
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-x7lg6 (ro)
+  db:
+    Container ID:  containerd://f3164eaeac5f720269cd1a876f2975253e9d7dfdc5e74d400a46dd8d906104cb
+    Image:         busybox
+    Image ID:      docker.io/library/busybox@sha256:650fd573e056b679a5110a70aabeb01e26b76e545ec4b9c70a9523f2dfaf18c6
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sleep
+```
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/03426ea3-47d4-429a-8267-9290db862f70" width="60%" height="60%"> <br>
+
 ---
 
 

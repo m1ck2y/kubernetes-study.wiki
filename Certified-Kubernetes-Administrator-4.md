@@ -28,8 +28,292 @@
 
 ### 요약    
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/0d03447e-add1-49c5-91e5-a6e124ef8830" width="70%" height="70%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/bb0cd70e-98ed-41db-be01-9cd1370ae2c9" width="70%" height="70%"> <br>
 
+
+---
+모의테스트
+
+```
+controlplane ~ ➜  kubectl get pod
+NAME                       READY   STATUS    RESTARTS   AGE
+frontend-685dfcc44-kpcd7   1/1     Running   0          32s
+frontend-685dfcc44-ntqn8   1/1     Running   0          32s
+frontend-685dfcc44-dznss   1/1     Running   0          32s
+frontend-685dfcc44-vp5ll   1/1     Running   0          32s
+```
+
+```
+controlplane ~ ➜  cat curl-test.sh 
+for i in {1..35}; do
+   kubectl exec --namespace=kube-public curl -- sh -c 'test=`wget -qO- -T 2  http://webapp-service.default.svc.cluster.local:8080/info 2>&1` && echo "$test OK" || echo "Failed"';
+   echo ""
+done
+```
+```
+controlplane ~ ➜  ./curl-test.sh 
+Hello, Application Version: v1 ; Color: blue OK
+Hello, Application Version: v1 ; Color: blue OK
+Hello, Application Version: v1 ; Color: blue OK
+Hello, Application Version: v1 ; Color: blue OK
+.
+.
+.
+```
+
+```
+controlplane ~ ➜  kubectl get all 
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/frontend-685dfcc44-kpcd7   1/1     Running   0          4m12s
+pod/frontend-685dfcc44-ntqn8   1/1     Running   0          4m12s
+pod/frontend-685dfcc44-dznss   1/1     Running   0          4m12s
+pod/frontend-685dfcc44-vp5ll   1/1     Running   0          4m12s
+
+NAME                     TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/kubernetes       ClusterIP   10.43.0.1      <none>        443/TCP          9m15s
+service/webapp-service   NodePort    10.43.43.194   <none>        8080:30080/TCP   4m12s
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/frontend   4/4     4            4           4m12s
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/frontend-685dfcc44   4         4         4       4m12s
+```
+
+```
+controlplane ~ ➜  kubectl describe deployments.apps frontend 
+Name:                   frontend
+Namespace:              default
+CreationTimestamp:      Mon, 18 Mar 2024 14:08:23 +0000
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               name=webapp
+Replicas:               4 desired | 4 updated | 4 total | 4 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        20
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+```
+
+```
+controlplane ~ ✖ kubectl describe pod/frontend-685dfcc44-vp5ll
+Name:             frontend-685dfcc44-vp5ll
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             controlplane/192.31.39.9
+Start Time:       Mon, 18 Mar 2024 14:08:23 +0000
+Labels:           name=webapp
+                  pod-template-hash=685dfcc44
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.10
+IPs:
+  IP:           10.42.0.10
+Controlled By:  ReplicaSet/frontend-685dfcc44
+Containers:
+  simple-webapp:
+    Container ID:   containerd://022aa742fb6dbfcd4c109f115fc863c138fd1fd471cd7bcca0165eb6f8316e7b
+    Image:          kodekloud/webapp-color:v1
+```
+
+```
+controlplane ~ ✖ kubectl logs deployments/frontend
+Found 4 pods, using pod/frontend-685dfcc44-kpcd7
+ This is a sample web application that displays a colored background. 
+ A color can be specified in two ways. 
+
+ 1. As a command line argument with --color as the argument. Accepts one of red,green,blue,blue2,pink,darkblue 
+ 2. As an Environment variable APP_COLOR. Accepts one of red,green,blue,blue2,pink,darkblue 
+ 3. If none of the above then a random color is picked from the above list. 
+ Note: Command line argument precedes over environment variable.
+
+
+No Command line argument. Color from environment variable =blue
+ * Serving Flask app "app" (lazy loading)
+ * Environment: production
+   WARNING: Do not use the development server in a production environment.
+   Use a production WSGI server instead.
+ * Debug mode: off
+ * Running on http://0.0.0.0:8080/ (Press CTRL+C to quit)
+10.42.0.1 - - [18/Mar/2024 14:09:15] "GET / HTTP/1.1" 200 -
+10.42.0.1 - - [18/Mar/2024 14:09:25] "GET / HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:55] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:56] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:57] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:57] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:59] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:11:00] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:11:01] "GET /info HTTP/1.1" 200 -
+```
+
+```
+controlplane ~ ✖ kubectl logs frontend-685dfcc44-vp5ll
+ This is a sample web application that displays a colored background. 
+ A color can be specified in two ways. 
+
+ 1. As a command line argument with --color as the argument. Accepts one of red,green,blue,blue2,pink,darkblue 
+ 2. As an Environment variable APP_COLOR. Accepts one of red,green,blue,blue2,pink,darkblue 
+ 3. If none of the above then a random color is picked from the above list. 
+ Note: Command line argument precedes over environment variable.
+
+
+No Command line argument. Color from environment variable =blue
+ * Serving Flask app "app" (lazy loading)
+ * Environment: production
+   WARNING: Do not use the development server in a production environment.
+   Use a production WSGI server instead.
+ * Debug mode: off
+ * Running on http://0.0.0.0:8080/ (Press CTRL+C to quit)
+10.42.0.1 - - [18/Mar/2024 14:09:23] "GET / HTTP/1.1" 200 -
+10.42.0.1 - - [18/Mar/2024 14:09:24] "GET / HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:54] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:55] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:55] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:56] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:57] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:58] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:58] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:59] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:10:59] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:11:00] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:11:00] "GET /info HTTP/1.1" 200 -
+10.42.0.9 - - [18/Mar/2024 14:11:01] "GET /info HTTP/1.1" 200 -
+```
+
+```
+Usage:
+  kubectl set image (-f FILENAME | TYPE NAME) CONTAINER_NAME_1=CONTAINER_IMAGE_1 ...
+CONTAINER_NAME_N=CONTAINER_IMAGE_N [options]
+
+kubectl set image deployment/nginx busybox=busybox nginx=nginx:1.9.1
+```
+
+```
+controlplane ~ ➜  kubectl set image deployment/frontend simple-webapp=kodekloud/webapp-color:v2 
+deployment.apps/frontend image updated
+
+controlplane ~ ➜ kubectl describe deployments.apps
+.
+.
+  Containers:
+   simple-webapp:
+    Image:        kodekloud/webapp-color:v2
+    Port:         8080/TCP
+    Host Port:    0/TCP
+    Environment:  <none>
+    Mounts:       <none>
+  Volumes:        <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    ReplicaSetUpdated
+OldReplicaSets:  frontend-685dfcc44 (1/1 replicas created)
+NewReplicaSet:   frontend-dbb8f4b47 (4/4 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  17m   deployment-controller  Scaled up replica set frontend-685dfcc44 to 4
+  Normal  ScalingReplicaSet  33s   deployment-controller  Scaled up replica set frontend-dbb8f4b47 to 1
+  Normal  ScalingReplicaSet  32s   deployment-controller  Scaled down replica set frontend-685dfcc44 to 3 from 4
+  Normal  ScalingReplicaSet  32s   deployment-controller  Scaled up replica set frontend-dbb8f4b47 to 2 from 1
+  Normal  ScalingReplicaSet  10s   deployment-controller  Scaled down replica set frontend-685dfcc44 to 1 from 3
+  Normal  ScalingReplicaSet  10s   deployment-controller  Scaled up replica set frontend-dbb8f4b47 to 4 from 2
+```
+
+```
+controlplane ~ ➜  ./curl-test.sh 
+Hello, Application Version: v2 ; Color: green OK
+Hello, Application Version: v2 ; Color: green OK
+Hello, Application Version: v2 ; Color: green OK
+.
+.
+```
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+  creationTimestamp: "2024-03-18T14:08:23Z"
+  generation: 2
+  name: frontend
+  namespace: default
+  resourceVersion: "1258"
+  uid: 777b08d1-fe3e-4d6e-9947-8681b183d748
+spec:
+  minReadySeconds: 20
+  progressDeadlineSeconds: 600
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      name: webapp
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+```
+
+```
+controlplane ~ ➜  kubectl describe deployments.apps 
+Name:               frontend
+Namespace:          default
+CreationTimestamp:  Mon, 18 Mar 2024 14:08:23 +0000
+Labels:             <none>
+Annotations:        deployment.kubernetes.io/revision: 2
+Selector:           name=webapp
+Replicas:           4 desired | 4 updated | 4 total | 4 available | 0 unavailable
+StrategyType:       Recreate
+```
+
+```
+controlplane ~ ➜  kubectl set image deployment/frontend simple-webapp=kodekloud/webapp-color:v3
+deployment.apps/frontend image updated
+```
+
+
+```
+controlplane ~ ➜  kubectl describe deployments.apps 
+
+Name:               frontend
+Namespace:          default
+CreationTimestamp:  Mon, 18 Mar 2024 14:08:23 +0000
+Labels:             <none>
+Annotations:        deployment.kubernetes.io/revision: 3
+Selector:           name=webapp
+Replicas:           4 desired | 4 updated | 4 total | 4 available | 0 unavailable
+StrategyType:       Recreate
+.
+.
+.
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  34m    deployment-controller  Scaled up replica set frontend-685dfcc44 to 4
+  Normal  ScalingReplicaSet  17m    deployment-controller  Scaled up replica set frontend-dbb8f4b47 to 1
+  Normal  ScalingReplicaSet  17m    deployment-controller  Scaled down replica set frontend-685dfcc44 to 3 from 4
+  Normal  ScalingReplicaSet  17m    deployment-controller  Scaled up replica set frontend-dbb8f4b47 to 2 from 1
+  Normal  ScalingReplicaSet  16m    deployment-controller  Scaled down replica set frontend-685dfcc44 to 1 from 3
+  Normal  ScalingReplicaSet  16m    deployment-controller  Scaled up replica set frontend-dbb8f4b47 to 4 from 2
+  Normal  ScalingReplicaSet  16m    deployment-controller  Scaled down replica set frontend-685dfcc44 to 0 from 1
+  Normal  ScalingReplicaSet  2m13s  deployment-controller  Scaled down replica set frontend-dbb8f4b47 to 0 from 4
+  Normal  ScalingReplicaSet  101s   deployment-controller  Scaled up replica set frontend-7d9ccf9966 to 4
+```
+
+```
+controlplane ~ ➜  ./curl-test.sh 
+Hello, Application Version: v3 ; Color: red OK
+Hello, Application Version: v3 ; Color: red OK
+Hello, Application Version: v3 ; Color: red OK
+Hello, Application Version: v3 ; Color: red OK
+.
+.
+.
+```
+---
 
 
 

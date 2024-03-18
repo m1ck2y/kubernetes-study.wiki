@@ -79,6 +79,37 @@ rabbit     107m         252Mi
 * 멀티 컨테이너인 경우, 컨테이너 명칭을 지정해야 볼수 있다    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/4cdac558-b395-4a5f-bd77-8d8ce6e12dd8" width="60%" height="60%"> <br>
 
+---
+모의테스트
+
+```
+controlplane ~ ➜  kubectl get pod -A -o wide
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS   AGE     IP          NODE           NOMINATED NODE   READINESS GATES
+kube-system   local-path-provisioner-84db5d44d9-4ndbn   1/1     Running     0          9m17s   10.42.0.2   controlplane   <none>           <none>
+kube-system   coredns-6799fbcd5-f9mgm                   1/1     Running     0          9m17s   10.42.0.6   controlplane   <none>           <none>
+kube-system   helm-install-traefik-crd-5qw7p            0/1     Completed   0          9m17s   10.42.0.3   controlplane   <none>           <none>
+kube-system   svclb-traefik-09af65a0-csh7n              2/2     Running     0          8m57s   10.42.0.7   controlplane   <none>           <none>
+kube-system   helm-install-traefik-snj4l                0/1     Completed   1          9m17s   10.42.0.4   controlplane   <none>           <none>
+kube-system   traefik-f4564c4f4-d4g55                   1/1     Running     0          8m57s   10.42.0.8   controlplane   <none>           <none>
+kube-system   metrics-server-67c658944b-tfgbf           1/1     Running     0          9m17s   10.42.0.5   controlplane   <none>           <none>
+default       webapp-1                                  1/1     Running     0          101s    10.42.0.9   controlplane   <none>           <none>
+```
+```
+Usage:
+  kubectl logs [-f] [-p] (POD | TYPE/NAME) [-c CONTAINER] [options]
+
+kubectl logs nginx
+kubectl logs nginx --all-containers=true
+```
+
+```
+controlplane ~ ➜  kubectl logs webapp-1 | grep USER5
+[2024-03-18 13:12:20,012] WARNING in event-simulator: USER5 Failed to Login as the account is locked due to MANY FAILED ATTEMPTS.
+[2024-03-18 13:12:25,015] WARNING in event-simulator: USER5 Failed to Login as the account is locked due to MANY FAILED ATTEMPTS.
+[2024-03-18 13:12:30,021] WARNING in event-simulator: USER5 Failed to Login as the account is locked due to MANY FAILED ATTEMPTS.
+
+```
+---
 
 
 

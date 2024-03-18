@@ -64,20 +64,9 @@ elephant   15m          32Mi
 lion       1m           17Mi            
 rabbit     107m         252Mi   
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
 ---
+
+
 
 
 

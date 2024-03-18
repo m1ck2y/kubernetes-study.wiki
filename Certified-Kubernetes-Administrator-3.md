@@ -15,7 +15,12 @@
   * CAdvisor는 포드에서 성능 메트릭을 회수하고 쿠벨렛 API를 통해 메트릭을 공개해 메트릭 서버에서 메트릭이 사용 가능하게 함    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/783814d6-68e9-4e7a-9353-09d55dd5ab9f" width="40%" height="40%"> <br>
 
+## Metrics Server - Getting Started    
 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3c23e1cf-59d4-4100-90e7-83faa9804474" width="40%" height="40%"> <br>
+
+### View    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ed4879d4-256e-4a21-8090-5483ffb2dfe4" width="40%" height="40%"> <br>
 
 
 

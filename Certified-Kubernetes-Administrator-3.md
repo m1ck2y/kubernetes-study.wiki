@@ -17,10 +17,10 @@
 
 ## Metrics Server - Getting Started    
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3c23e1cf-59d4-4100-90e7-83faa9804474" width="40%" height="40%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3c23e1cf-59d4-4100-90e7-83faa9804474" width="50%" height="50%"> <br>
 
 ### View    
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ed4879d4-256e-4a21-8090-5483ffb2dfe4" width="40%" height="40%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ed4879d4-256e-4a21-8090-5483ffb2dfe4" width="50%" height="50%"> <br>
 
 ---
 모의 테스트
@@ -110,7 +110,7 @@ controlplane ~ ➜  kubectl logs webapp-1 | grep USER5
 ```
 * 컨테이너 2개     
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6b4308d4-4f76-45f4-b33e-80917c44e171" width="60%" height="60%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6b4308d4-4f76-45f4-b33e-80917c44e171" width="40%" height="40%"> <br>
 
 ```
  simple-webapp:
@@ -137,7 +137,7 @@ controlplane ~ ➜  kubectl logs webapp-1 | grep USER5
       sleep
 ```
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/03426ea3-47d4-429a-8267-9290db862f70" width="60%" height="60%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/03426ea3-47d4-429a-8267-9290db862f70" width="70%" height="70%"> <br>
 
 ---
 

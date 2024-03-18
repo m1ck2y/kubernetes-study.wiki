@@ -22,8 +22,62 @@
 ### View    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ed4879d4-256e-4a21-8090-5483ffb2dfe4" width="40%" height="40%"> <br>
 
+---
+모의 테스트
+
+```
+controlplane ~ ✖ kubectl get pod
+NAME       READY   STATUS    RESTARTS   AGE
+elephant   1/1     Running   0          79s
+lion       1/1     Running   0          79s
+rabbit     1/1     Running   0          79s
+```
+
+```
+git clone https://github.com/kodekloudhub/kubernetes-metrics-server.git
+```
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c5b0fd5a-02d8-40b9-9456-4defd3e931ff" width="60%" height="60%"> <br>
+
+```
+controlplane kubernetes-metrics-server on  master ➜  kubectl create -f .
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader created
+clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator created
+rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader created
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io created
+serviceaccount/metrics-server created
+deployment.apps/metrics-server created
+service/metrics-server created
+clusterrole.rbac.authorization.k8s.io/system:metrics-server created
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server created
+```
+```
+controlplane kubernetes-metrics-server on  master ➜  kubectl top node
+NAME           CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+controlplane   254m         0%     1108Mi          0%        
+node01         27m          0%     283Mi           0%  
+```
+```
+controlplane kubernetes-metrics-server on  master ➜  kubectl top pod
+NAME       CPU(cores)   MEMORY(bytes)   
+elephant   15m          32Mi            
+lion       1m           17Mi            
+rabbit     107m         252Mi   
+```
 
 
+
+
+
+
+
+
+
+
+
+
+
+---
 
 
 

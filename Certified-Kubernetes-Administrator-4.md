@@ -345,25 +345,39 @@ Hello, Application Version: v3 ; Color: red OK
   * 기본 Ubuntu 이미지로부터 고유 이미지를 생성하고 새 명령을 명시
   * 명령을 지정하는 방법
     * 셸 양식이나 JSON 배열 포맷,  JSON 배열 포맷에서 지정할 때 배열의 첫 번째 요소가 실행 가능해야 함        
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ae62a048-6239-4ae1-a60c-e38c48d8e6f8" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ae62a048-6239-4ae1-a60c-e38c48d8e6f8" width="60%" height="60%"> <br>
     * Docker 실행 명령을 실행 : CMD 지시 사항에 따라 커맨드라인 매개 변수가 완전히 바
     * 진입점 명령 :  커맨드라인 매개 변수가 추가   
       * 슬리퍼 이미지 명령어를 추가하지 않고 실행하면 그 다음 시작 명령은 그냥 잠자는 거로 오류가 생김    
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/157542c8-3901-4d50-ad65-99ad1b6fd6a0" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/157542c8-3901-4d50-ad65-99ad1b6fd6a0" width="60%" height="60%"> <br>
     * 명령줄에 명시되지 않은 명령에 대한 기본 값을 어떻게 구성할까?
      * 진입점과 명령어를 모두 사용
        * 진입점 명령에 명령 명령이 추가
        * 매개 변수를 지정하지 않았다면 명령 명령을 무효화
        * 이걸 위해서는 진입점과 명령 지시를 항상 JSON 포맷으로 지정해야 함    
        * 런타임 동안 진입점을 수정하고 싶다면 Docker 실행 명령에서 진입 지점 옵션을 사용해 재정의할 수 있음    
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6c04234e-d3a7-4761-b065-6ec874b375c7" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6c04234e-d3a7-4761-b065-6ec874b375c7" width="60%" height="60%"> <br>
 
 ### Application - Command & Arguments  : 쿠버네테스의 명령과 인수
 * 도커 실행 명령에 추가된 모든 것은 포드 정의 파일의 인수 속성으로 가지게 됨    
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/030fe1b6-e795-4a64-9fa9-ceb34b4b2c9a" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/030fe1b6-e795-4a64-9fa9-ceb34b4b2c9a" width="60%" height="60%"> <br>
 * 포드 정의 파일의 args 옵션과 함께 docker 파일의 cmd 지침을 재정의 함    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ee84dec9-deac-493d-9aef-68ea73bbd590" width="50%" height="50%"> <br>
   * 두 개의 필드가 docker 파일의 두 가지 지시와 일치    
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/91bcafbb-b30b-4f66-af6d-153d0f9fa98c" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/91bcafbb-b30b-4f66-af6d-153d0f9fa98c" width="70%" height="70%"> <br>
  
+---
+모의테스트
+
+* Pod command 확인    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3d771a47-7117-4bb3-aaaf-22fd6cb0ebc9" width="70%" height="70%"> <br>
+ 
+
+
+
+
+
+
+
+
 

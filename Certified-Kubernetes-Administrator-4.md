@@ -321,5 +321,28 @@ Hello, Application Version: v3 ; Color: red OK
     * Configuring Environment Variables
     * Configuring Secrets
 
+### Application Commands
+* Ubuntu 이미지 사용 예시    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fbcd5d6c-0c59-4e52-b604-9c8dd46b5800" width="70%" height="70%"> <br>
+<br><br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/d89fa67f-a6d3-469f-a64a-bfca1528c46c" width="70%" height="70%"> <br>
+
+  * 컨테이너는 그 안의 과정이 살아 있어야만 살 수 있음
+  * 컨테이너 안의 웹 서비스가 멈추거나 충돌하면 컨테이너는 나감
+  * 컨테이너 내에서 실행되는 프로세스는 누가 정의하는가?
+  * Docker 파일의 CMD
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e11eb141-a0bf-41b0-8850-3a563a8aa13a" width="50%" height="50%"> <br>
+
+
+
+
+
+
+
+
+
+
+
 
 

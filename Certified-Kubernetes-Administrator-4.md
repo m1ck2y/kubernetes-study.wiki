@@ -362,9 +362,9 @@ Hello, Application Version: v3 ; Color: red OK
 * 도커 실행 명령에 추가된 모든 것은 포드 정의 파일의 인수 속성으로 가지게 됨    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/030fe1b6-e795-4a64-9fa9-ceb34b4b2c9a" width="60%" height="60%"> <br>
 * 포드 정의 파일의 args 옵션과 함께 docker 파일의 cmd 지침을 재정의 함    
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ee84dec9-deac-493d-9aef-68ea73bbd590" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ee84dec9-deac-493d-9aef-68ea73bbd590" width="60%" height="60%"> <br>
   * 두 개의 필드가 docker 파일의 두 가지 지시와 일치    
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/91bcafbb-b30b-4f66-af6d-153d0f9fa98c" width="70%" height="70%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/91bcafbb-b30b-4f66-af6d-153d0f9fa98c" width="60%" height="60%"> <br>
  
 ---
 모의테스트
@@ -372,9 +372,170 @@ Hello, Application Version: v3 ; Color: red OK
 * Pod command 확인    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3d771a47-7117-4bb3-aaaf-22fd6cb0ebc9" width="70%" height="70%"> <br>
  
+```
+spec:
+  containers:
+  - command:
+    - sleep
+    - "4800"
+    image: ubuntu
+```
+
+```
+apiVersion: v1
+kind: Pod 
+metadata:
+  name: ubuntu-sleeper-2
+spec:
+  containers:
+  - command:
+    - sleep
+    - "5000"
+    name: ubuntu
+    image: ubuntu
+```
+
+```
+apiVersion: v1
+kind: Pod 
+metadata:
+  name: ubuntu-sleeper-3
+spec:
+  containers:
+  - name: ubuntu
+    image: ubuntu
+    command:
+      - sleep
+      - "1200"
+```
+
+* delete -> create     
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e8b111b2-9f06-42ba-a5f1-363c981eafc0" width="70%" height="70%"> <br>
+
+* 도커 파일 내용 확인
+```
+controlplane ~/webapp-color ➜  cat Dockerfile
+FROM python:3.6-alpine
+
+RUN pip install flask
+
+COPY . /opt/
+
+EXPOSE 8080
+
+WORKDIR /opt
+
+ENTRYPOINT ["python", "app.py"]
+```
+```
+controlplane ~/webapp-color ✖ cat Dockerfile2
+FROM python:3.6-alpine
+
+RUN pip install flask
+
+COPY . /opt/
+
+EXPOSE 8080
+
+WORKDIR /opt
+
+ENTRYPOINT ["python", "app.py"]
+
+CMD ["--color", "red"]
+```
 
 
+* **What command is run at container startup?**
+```
+controlplane ~/webapp-color-2 ➜  cat Dockerfile 
+FROM python:3.6-alpine
 
+RUN pip install flask
+
+COPY . /opt/
+
+EXPOSE 8080
+
+WORKDIR /opt
+
+ENTRYPOINT ["python", "app.py"]
+
+CMD ["--color", "red"]
+
+controlplane ~/webapp-color-2 ➜  cat webapp-color-pod.yaml 
+apiVersion: v1 
+kind: Pod 
+metadata:
+  name: webapp-green
+  labels:
+      name: webapp-green 
+spec:
+  containers:
+  - name: simple-webapp
+    image: kodekloud/webapp-color
+    command: ["--color","green"]
+```
+
+
+* **What command is run at container startup?**
+
+```
+controlplane ~/webapp-color-3 ➜  cat Dockerfile 
+FROM python:3.6-alpine
+
+RUN pip install flask
+
+COPY . /opt/
+
+EXPOSE 8080
+
+WORKDIR /opt
+
+ENTRYPOINT ["python", "app.py"]
+
+CMD ["--color", "red"]
+
+controlplane ~/webapp-color-3 ➜  cat webapp-color-pod-2.yaml 
+apiVersion: v1 
+kind: Pod 
+metadata:
+  name: webapp-green
+  labels:
+      name: webapp-green 
+spec:
+  containers:
+  - name: simple-webapp
+    image: kodekloud/webapp-color
+    command: ["python", "app.py"]
+    args: ["--color", "pink"]
+```
+
+
+```
+Usage:
+  kubectl run NAME --image=image [--env="key=value"] [--port=port] [--dry-run=server|client]
+[--overrides=inline-json] [--command] -- [COMMAND] [args...] [options]
+
+controlplane ~ ➜  cat webapp-green.yaml 
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: webapp-green
+  name: webapp-green
+spec:
+  containers:
+  - command:
+    args: ["--color", "green"]
+    image: kodekloud/webapp-color
+    name: webapp-green
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+```
+---
 
 
 

@@ -389,11 +389,18 @@ metadata:
 spec:
   containers:
   - command:
-    - sleep
+    - "sleep"
     - "5000"
     name: ubuntu
     image: ubuntu
 ```
+
+* 커맨드 명령어로 나타내는 방법 2가지   
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/c1b64d86-6542-4d82-93f5-f2a0468d91be)<br>
+
+* 커맨드와 인수 분리    
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/f8ba4c27-cf7b-4ce4-a4f2-92fc043ebbef)<br>
+
 
 ```
 apiVersion: v1
@@ -405,42 +412,34 @@ spec:
   - name: ubuntu
     image: ubuntu
     command:
-      - sleep
+      - "sleep"
       - "1200"
 ```
 
 * delete -> create     
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e8b111b2-9f06-42ba-a5f1-363c981eafc0" width="70%" height="70%"> <br>
+ * 또는 강제 적용 replace 명령    
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/22d48777-fd35-420d-b6f1-cce519d7e74b)<br>
 
+ 
 * 도커 파일 내용 확인
 ```
 controlplane ~/webapp-color ➜  cat Dockerfile
 FROM python:3.6-alpine
-
 RUN pip install flask
-
 COPY . /opt/
-
 EXPOSE 8080
-
 WORKDIR /opt
-
 ENTRYPOINT ["python", "app.py"]
 ```
 ```
 controlplane ~/webapp-color ✖ cat Dockerfile2
 FROM python:3.6-alpine
-
 RUN pip install flask
-
 COPY . /opt/
-
 EXPOSE 8080
-
 WORKDIR /opt
-
 ENTRYPOINT ["python", "app.py"]
-
 CMD ["--color", "red"]
 ```
 
@@ -449,17 +448,11 @@ CMD ["--color", "red"]
 ```
 controlplane ~/webapp-color-2 ➜  cat Dockerfile 
 FROM python:3.6-alpine
-
 RUN pip install flask
-
 COPY . /opt/
-
 EXPOSE 8080
-
 WORKDIR /opt
-
 ENTRYPOINT ["python", "app.py"]
-
 CMD ["--color", "red"]
 
 controlplane ~/webapp-color-2 ➜  cat webapp-color-pod.yaml 
@@ -482,17 +475,11 @@ spec:
 ```
 controlplane ~/webapp-color-3 ➜  cat Dockerfile 
 FROM python:3.6-alpine
-
 RUN pip install flask
-
 COPY . /opt/
-
 EXPOSE 8080
-
 WORKDIR /opt
-
 ENTRYPOINT ["python", "app.py"]
-
 CMD ["--color", "red"]
 
 controlplane ~/webapp-color-3 ➜  cat webapp-color-pod-2.yaml 
@@ -535,6 +522,16 @@ spec:
   restartPolicy: Always
 status: {}
 ```
+* 이런식으로 동작된는 것을 예시   
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/3ffe082d-be9c-4728-a081-8f15056715f8)<br>
+* 적용 방법    
+![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/9752a5b3-e46f-490a-8843-795a00032623)<br>
+
+
+
+
+
+
 ---
 
 

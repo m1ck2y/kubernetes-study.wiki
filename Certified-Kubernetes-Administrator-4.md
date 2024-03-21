@@ -337,14 +337,26 @@ Hello, Application Version: v3 ; Color: red OK
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/e96b93e4-8d7d-4805-bf12-26d0401c8588" width="50%" height="50%"> <br>
 
 
+  * Docker를 실행하는 Ubuntu 명령을 실행하고 슬립 5 명령은 추가 옵션으로 실행
+  * 이렇게 하면 컨테이너가 작동할 때 수면 프로그램을 실행하고 5초만 기다렸다가 나감    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/da0b6b5b-d7ba-41fb-91b3-70869db71286" width="50%" height="50%"> <br>
 
-
-
-
-
-
-
-
+  * 변화를 어떻게 영구적으로 만들려면?
+  * 기본 Ubuntu 이미지로부터 고유 이미지를 생성하고 새 명령을 명시
+  * 명령을 지정하는 방법
+    * 셸 양식이나 JSON 배열 포맷,  JSON 배열 포맷에서 지정할 때 배열의 첫 번째 요소가 실행 가능해야 함        
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/ae62a048-6239-4ae1-a60c-e38c48d8e6f8" width="50%" height="50%"> <br>
+    * Docker 실행 명령을 실행 : CMD 지시 사항에 따라 커맨드라인 매개 변수가 완전히 바
+    * 진입점 명령 :  커맨드라인 매개 변수가 추가   
+      * 슬리퍼 이미지 명령어를 추가하지 않고 실행하면 그 다음 시작 명령은 그냥 잠자는 거로 오류가 생김    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/157542c8-3901-4d50-ad65-99ad1b6fd6a0" width="50%" height="50%"> <br>
+    * 명령줄에 명시되지 않은 명령에 대한 기본 값을 어떻게 구성할까?
+     * 진입점과 명령어를 모두 사용
+       * 진입점 명령에 명령 명령이 추가
+       * 매개 변수를 지정하지 않았다면 명령 명령을 무효화
+       * 이걸 위해서는 진입점과 명령 지시를 항상 JSON 포맷으로 지정해야 함    
+       * 런타임 동안 진입점을 수정하고 싶다면 Docker 실행 명령에서 진입 지점 옵션을 사용해 재정의할 수 있음    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6c04234e-d3a7-4761-b065-6ec874b375c7" width="50%" height="50%"> <br>
 
 
 

@@ -554,7 +554,7 @@ status: {}
 <br>
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5ee6cc1e-1333-46dd-a211-0a0faff68df1" width="50%" height="50%"> <br>
 
-* ConfigMap in Pods
+* ConfigMap in Pods     
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/7bf8c149-a953-4a51-b7cf-be7d1c3f9797" width="50%" height="50%"> <br>
 
 

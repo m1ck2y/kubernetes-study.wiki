@@ -526,13 +526,39 @@ status: {}
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/3ffe082d-be9c-4728-a081-8f15056715f8)<br>
 * 적용 방법    
 ![image](https://github.com/m1ck2y/kubernetes-study/assets/155122728/9752a5b3-e46f-490a-8843-795a00032623)<br>
-
-
-
-
-
-
 ---
+
+### Configure Environment Variables in Applications
+
+* ENV Value Types
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/fd92e0e9-113b-4971-923a-5f4a90d7641a" width="50%" height="50%"> <br>
+
+
+### ConfigMaps
+* 포드 정의 파일이 많을 경우, 쿼리 파일에 저장된 환경을 관리하기가 어려워짐
+* 포드 정의 파일에서 이 정보를 갖고 와 구성지도를 이용해 중앙에서 관리할 수 있음
+* 구성 맵은 쿠버네테스의 키 값 쌍의 구성 데이터를 전달
+* 구성 맵 구성에는 두 단계 
+  * 첫째, 구성 맵을 생성하고
+  * 둘째, 그걸 포드에 주입    
+ 
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/2186ddfb-d944-40c1-a5a1-cda8e0ac634b" width="50%" height="50%"> <br>
+
+* ConfigMap 만드는 방법 두가지    
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/8b375094-4fe3-4d59-94fa-f0ba720bc982" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c929e86c-9aac-4acb-b6a0-b9b955aac245" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/05bd3c11-a3b7-49b3-95a9-8e0b759ec89d" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/a95c5868-31f7-4458-8159-c51ca4b24ada" width="50%" height="50%"> <br>
+<br>
+<br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5ee6cc1e-1333-46dd-a211-0a0faff68df1" width="50%" height="50%"> <br>
+
+* ConfigMap in Pods
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/7bf8c149-a953-4a51-b7cf-be7d1c3f9797" width="50%" height="50%"> <br>
+
+
+
 
 
 

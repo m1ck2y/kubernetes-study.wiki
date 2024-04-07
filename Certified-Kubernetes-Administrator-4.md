@@ -557,7 +557,67 @@ status: {}
 * ConfigMap in Pods     
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/7bf8c149-a953-4a51-b7cf-be7d1c3f9797" width="50%" height="50%"> <br>
 
+---
+모의 테스트   
 
+* environment variable name & value     
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/cc28c7b4-f05b-4fdb-b6ca-ceedd90c15e3" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9162a156-e83e-4331-953f-52ff5129e6af" width="40%" height="40%"> <br>
+
+```
+/tmp/kubectl-edit-3426450093.yaml   => webapp-color.yaml     
+delete pod webapp-color.yaml  
+apply -f webapp-color.yaml 
+```
+<br>
+
+```
+controlplane ~ ➜  kubectl get configmap
+NAME               DATA   AGE
+kube-root-ca.crt   1      22m
+db-config          3      17s
+
+```
+<br>
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/27eb9556-3ee7-4bf1-a945-41e5d583bce4" width="30%" height="30%"> <br>
+
+```
+Usage:
+  kubectl create configmap NAME [--from-file=[key=]source] [--from-literal=key1=value1][--dry-run=server|client|none] [options]
+
+# Create a new config map named my-config with key1=config1 and key2=config2
+  kubectl create configmap my-config --from-literal=key1=config1 --from-literal=key2=config2
+
+```
+<br>
+
+```
+controlplane ~ ✖ kubectl create configmap webapp-config-map --from-literal=APP_COLOR=darkblue
+                                                             --from-literal=APP_OTHER=disregard
+configmap/webapp-config-map created
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
 
 
 

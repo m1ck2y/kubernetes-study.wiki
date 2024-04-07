@@ -597,28 +597,63 @@ controlplane ~ ✖ kubectl create configmap webapp-config-map --from-literal=APP
                                                              --from-literal=APP_OTHER=disregard
 configmap/webapp-config-map created
 ```
+<br>
+
+### 틀린 문제 새로 다시
+
+```
+controlplane ~ ➜  kubectl edit pod webapp-color 
+error: pods "webapp-color" is invalid
+A copy of your changes has been stored to "/tmp/kubectl-edit-4118688143.yaml"
+error: Edit cancelled, no valid changes were saved
+```
+
+```
+controlplane ~ ✖ kubectl replace --force -f /tmp/kubectl-edit-4118688143.yaml
+pod "webapp-color" deleted
+pod/webapp-color replaced
+```
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/a8c25d68-e206-4179-8f93-ad8468698161" width="50%" height="50%"> <br>
 
 
+https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/<br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/82c120aa-d785-43bb-b7c5-dcc38e0b049d" width="40%" height="40%"> <br>
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dapi-test-pod
+spec:
+  containers:
+    - name: test-container
+      image: registry.k8s.io/busybox
+      command: [ "/bin/sh", "-c", "env" ]
+      envFrom:
+      - configMapRef:
+          name: special-config
+  restartPolicy: Never
+```
 
 
+```
+spec:
+  containers:
+  - envFrom:
+      - configMapRef:
+          name: webapp-config-map
+    image: kodekloud/webapp-color
+    imagePullPolicy: Always
+    name: webapp-color
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/aad00e44-bd66-43f5-a231-42029eb2cdf3" width="30%" height="30%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/3892a089-d0f3-4000-9fd1-10e535fdd482" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5e4af654-41fe-4857-8a38-992ac4fc84a4" width="50%" height="50%"> <br>
 
 
 ---
-
 
 
 

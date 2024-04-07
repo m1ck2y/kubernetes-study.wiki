@@ -653,7 +653,131 @@ spec:
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/5e4af654-41fe-4857-8a38-992ac4fc84a4" width="50%" height="50%"> <br>
 
 
+
+### only the APP_COLOR key    
+
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/c00a03dc-a55d-44e8-9e86-c8e5c7400be4" width="50%" height="50%"> <br>
+
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2024-04-07T14:15:50Z"
+  labels:
+    name: webapp-color
+  name: webapp-color
+  namespace: default
+  resourceVersion: "1233"
+  uid: ed26bbda-be3b-43ae-917f-0887fb210e9a
+spec:
+  containers:
+  - envFrom:
+    - configMapRef:
+        name: webapp-config-map
+    image: kodekloud/webapp-color
+    imagePullPolicy: Always
+    name: webapp-color
+    resources: {}
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-94mlp
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: controlplane
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-94mlp
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2024-04-07T14:15:52Z"
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2024-04-07T14:15:50Z"
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2024-04-07T14:15:52Z"
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2024-04-07T14:15:52Z"
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2024-04-07T14:15:50Z"
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - containerID: containerd://f3ad79e1ce312593a0963941ec9af5230417f5a2488c95854ef2560bfd80eb43
+    image: docker.io/kodekloud/webapp-color:latest
+    imageID: docker.io/kodekloud/webapp-color@sha256:99c3821ea49b89c7a22d3eebab5c2e1ec651452e7675af243485034a72eb1423
+    lastState: {}
+    name: webapp-color
+    ready: true
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2024-04-07T14:15:51Z"
+  hostIP: 192.19.34.9
+  hostIPs:
+  - ip: 192.19.34.9
+  phase: Running
+  podIP: 10.42.0.12
+  podIPs:
+  - ip: 10.42.0.12
+  qosClass: BestEffort
+  startTime: "2024-04-07T14:15:50Z"
+```
+
+
+
+
+
 ---
+
+
+
+
 
 
 

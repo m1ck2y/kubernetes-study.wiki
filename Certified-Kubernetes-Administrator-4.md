@@ -580,7 +580,7 @@ db-config          3      17s
 ```
 <br>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/27eb9556-3ee7-4bf1-a945-41e5d583bce4" width="50%" height="50%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/27eb9556-3ee7-4bf1-a945-41e5d583bce4" width="40%" height="40%"> <br>
 
 ```
 Usage:

@@ -562,7 +562,7 @@ status: {}
 
 * environment variable name & value     
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/cc28c7b4-f05b-4fdb-b6ca-ceedd90c15e3" width="50%" height="50%"> <br>
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9162a156-e83e-4331-953f-52ff5129e6af" width="40%" height="40%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/9162a156-e83e-4331-953f-52ff5129e6af" width="50%" height="50%"> <br>
 
 ```
 /tmp/kubectl-edit-3426450093.yaml   => webapp-color.yaml     
@@ -580,7 +580,7 @@ db-config          3      17s
 ```
 <br>
 
-<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/27eb9556-3ee7-4bf1-a945-41e5d583bce4" width="30%" height="30%"> <br>
+<img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/27eb9556-3ee7-4bf1-a945-41e5d583bce4" width="50%" height="50%"> <br>
 
 ```
 Usage:

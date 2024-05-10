@@ -358,7 +358,7 @@ Hello, Application Version: v3 ; Color: red OK
        * 런타임 동안 진입점을 수정하고 싶다면 Docker 실행 명령에서 진입 지점 옵션을 사용해 재정의할 수 있음    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/6c04234e-d3a7-4761-b065-6ec874b375c7" width="60%" height="60%"> <br>
 
-### Application - Command & Arguments  : 쿠버네테스의 명령과 인수
+### Application - Command & Arguments  : 쿠버네티스의 명령과 인수
 * 도커 실행 명령에 추가된 모든 것은 포드 정의 파일의 인수 속성으로 가지게 됨    
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/030fe1b6-e795-4a64-9fa9-ceb34b4b2c9a" width="60%" height="60%"> <br>
 * 포드 정의 파일의 args 옵션과 함께 docker 파일의 cmd 지침을 재정의 함    
@@ -690,12 +690,12 @@ spec:
 
 ```
 <img src="https://github.com/m1ck2y/kubernetes-study/assets/155122728/b93efa66-81d4-46c8-8fb5-753b3a7b3447" width="50%" height="50%"> <br>
-
-
-
-
-
 ---
+
+### Kubernetes Secrets
+
+* 컨피그맵은 일반 텍스트 형식
+
 
 
 
